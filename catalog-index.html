@@ -86,7 +86,7 @@
 						</div>
 					</div>
 					<div class="header__col-btn col-btn col-auto">
-						<button class="btn btn-secondary -fs-14">Заказать звонок</button>
+						<button class="btn btn-secondary -fs-14" data-bs-toggle="modal" data-bs-target="#callback">Заказать звонок</button>
 					</div>
 				</div>
 			</div>
@@ -1394,6 +1394,65 @@
 		</div>
 		<button class="btn cookie__btn btn-secondary">Я согласен</button>
 	</div>-->
+	<div class="modal fade callback-modal" id="callback" tabindex="-1" aria-labelledby="callbackTitle"
+			aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header pb-30">
+					<h2 class="modal-title subtitle -fs-22 -fw-700" id="callbackTitle">Заказать звонок</h2>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button> </div>
+				<div class="modal-body">
+					<form action="/" method="post" class="popup__form form">
+						<div class="d-grid gap-2 pb-20">
+							<div class="form-field">
+								<input type="text" name="name" id="callbackName" class="form-control" autocomplete="name" placeholder=" " required>
+								<label for="callbackName" class="form-field__label">
+									Имя<span aria-hidden="true">*</span>
+								</label>
+							</div>
+
+							<div class="form-field">
+								<input type="tel" name="phone" id="callbackPhone" class="form-control phone" autocomplete="tel" placeholder=" " required>
+								<label for="callbackPhone" class="form-field__label">
+									Телефон<span aria-hidden="true">*</span>
+								</label>
+							</div>
+						</div>
+						<div class="form__btn pb-15">
+							<button type="submit" class="btn btn-third rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#success" data-bs-dismiss="modal">
+								Отправить
+							</button>
+						</div>
+						<div class="form__agree form-check">
+							<input type="checkbox" name="personal_data" value="1" id="callbackAgree" class="form-check-input custom-checkbox" required>
+							<label for="callbackAgree" class="form-check-label">
+								Я даю согласие на
+								<a href="/personal-data/">обработку персональных данных</a>
+								и рекламную рассылку
+							</label>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade" id="success" tabindex="-1" aria-labelledby="success" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body center">
+					<img src="i/icon-modal-ok.svg" alt="" class="success-icon">
+					<div class="modal-title -fs-22 -fw-700 green uppercase">Спасибо. <br> Ваш заказ принят.</div>
+					<div class="modal-text -fw-500">В ближайшее время с вами свяжется менеджер для уточнения всех деталей.</div>
+					<div class="form__btn">
+						<button type="button" class="btn btn-back w-100" data-bs-dismiss="modal">Вернуться к покупкам</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
 
 	<script src="libs/bootstrap/bootstrap.min.js"></script>
