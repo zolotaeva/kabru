@@ -128,6 +128,17 @@ document.querySelectorAll('[data-ifeedback-drop]').forEach((dropZone) => {
 	});
 });
 
+document.addEventListener('click', function (e) {
+    const button = e.target.closest('.filter__toggle');
+
+    if (!button) return;
+
+    const item = button.closest('.filter__item');
+    const isOpen = item.classList.toggle('is-open');
+
+    button.setAttribute('aria-expanded', isOpen);
+});
+
 const inewsSwiper = new Swiper(".inews__slider", {
 	slidesPerView: 4,
 	spaceBetween: 32,
