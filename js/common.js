@@ -219,9 +219,9 @@ const clientsSwiper = new Swiper(".clients-slider", {
 });
 
 const productSliderThumbs = new Swiper('.thumbs-slider', {
-	spaceBetween: 20,
+	spaceBetween: 10,
 	freeMode: true,
-	slidesPerView: 3,
+	slidesPerView: 4.5,
 	watchSlidesProgress: true,
 	navigation: {
 		nextEl: '.thumbs__slide-next',

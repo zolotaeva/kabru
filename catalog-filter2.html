@@ -2039,17 +2039,38 @@
 								
 							</div>
 							<!-- pagination -->
-							<ul class="pagination mt-30 mb-40">
-								<li class="page-item active" aria-current="page">
-									<span class="page-link">1</span>
-								</li>
-								<li class="page-item"><a class="page-link" href="#">2</a></li>
-								<li class="page-item"><a class="page-link" href="#">3</a></li>
-								<li class="page-item"><a class="page-link" href="#">4</a></li>
-								<li class="page-item"><a class="page-link" href="#">5</a></li>
-								<li class="page-item"><span class="page-more">...</span></li>
-								<li class="page-item"><a class="page-link" href="#">25</a></li>
-							</ul>
+							<nav class="catalog-pagination mt-30 mb-40" aria-label="Страницы каталога">
+								<span class="catalog-pagination__arrow is-disabled" aria-hidden="true">
+									<svg width="21" height="11" viewBox="0 0 21 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M4.91034 0.335857C5.38196 -0.111746 6.1376 -0.112159 6.60956 0.335857C7.09595 0.798201 7.0953 1.5593 6.60956 2.0214L4.19061 4.32121H19.7863C20.4326 4.32143 21.0001 4.82539 21.0002 5.49992C21.0002 6.17449 20.4326 6.67841 19.7863 6.67863H4.19061L6.60956 8.97844C7.0953 9.44054 7.09595 10.2016 6.60956 10.664C6.13761 11.1121 5.38296 11.1116 4.91132 10.664L0.364442 6.34269C-0.121452 5.88048 -0.12151 5.11933 0.364442 4.65715L4.91034 0.335857Z" fill="#1F9B51"/>
+									</svg>
+								</span>
+
+								<ul class="pagination catalog-pagination__pages">
+										<li class="page-item active" aria-current="page">
+												<span class="page-link">1</span>
+										</li>
+
+										<li class="page-item"><a class="page-link" href="?PAGEN_1=2">2</a></li>
+										<li class="page-item"><a class="page-link" href="?PAGEN_1=3">3</a></li>
+										<li class="page-item"><a class="page-link" href="?PAGEN_1=4">4</a></li>
+										<li class="page-item"><a class="page-link" href="?PAGEN_1=5">5</a></li>
+
+										<li class="page-item" aria-hidden="true">
+												<span class="catalog-pagination__ellipsis">…</span>
+										</li>
+
+										<li class="page-item"><a class="page-link" href="?PAGEN_1=25">25</a></li>
+								</ul>
+								<a class="catalog-pagination__arrow" href="?PAGEN_1=2" aria-label="Следующая страница">
+									<span aria-hidden="true">
+										<svg width="21" height="11" viewBox="0 0 21 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M16.0897 0.335857C15.618 -0.111746 14.8624 -0.112159 14.3904 0.335857C13.9041 0.798201 13.9047 1.5593 14.3904 2.0214L16.8094 4.32121H1.21368C0.567442 4.32143 -0.000135422 4.82539 -0.000185013 5.49992C-0.000185013 6.17449 0.567413 6.67841 1.21368 6.67863H16.8094L14.3904 8.97844C13.9047 9.44054 13.9041 10.2016 14.3904 10.664C14.8624 11.1121 15.617 11.1116 16.0887 10.664L20.6356 6.34269C21.1215 5.88048 21.1215 5.11933 20.6356 4.65715L16.0897 0.335857Z" fill="#1F9B51"/>
+										</svg>
+
+									</span>
+								</a>
+							</nav>
 						</div>
 					</div>
 				</div>
