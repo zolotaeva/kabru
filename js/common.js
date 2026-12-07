@@ -42,16 +42,23 @@ const icatalogSwiper = new Swiper(".icatalog__slider", {
 
 document.querySelectorAll('.ipopular__wrap').forEach((wrap) => {
 	new Swiper(wrap.querySelector('.ipopular__slider'), {
-		//slidesPerView: 'auto',
 		slidesPerView: 5,
 			spaceBetween: 10,
-			//watchOverflow: true,
 			navigation: {
 					prevEl: wrap.querySelector('.ipopular .swiper-button-prev'),
 					nextEl: wrap.querySelector('.ipopular .swiper-button-next'),
 			},
 	});
 });
+const similarSwiper = new Swiper(".similar-slider", {
+	slidesPerView: 5,
+	spaceBetween: 10,
+	navigation: {
+			prevEl: document.querySelector('.similar .swiper-button-prev'),
+			nextEl: document.querySelector('.similar .swiper-button-next'),
+	},
+});
+
 
 const brendsSwiper = new Swiper(".ibrends__slider", {
 	slidesPerView: 7,
@@ -138,6 +145,53 @@ document.addEventListener('click', function (e) {
 
     button.setAttribute('aria-expanded', isOpen);
 });
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('.product-props__links a[href^="#"]');
+  if (!link || !link.hash || event.defaultPrevented) return;
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+  const card = link.closest('.product-card');
+  if (!card) return;
+
+  const tabs = card.querySelectorAll('[data-bs-toggle="tab"]');
+  const tab = Array.from(tabs).find(
+    (button) => button.dataset.bsTarget === link.hash
+  );
+
+  if (!tab) return;
+
+  event.preventDefault();
+
+  tab.click();
+  tab.focus({ preventScroll: true });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  tab.scrollIntoView({
+    behavior: reduceMotion ? 'instant' : 'smooth',
+    block: 'start',
+    inline: 'nearest'
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const inewsSwiper = new Swiper(".inews__slider", {
 	slidesPerView: 4,
