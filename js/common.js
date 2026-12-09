@@ -174,73 +174,133 @@ document.addEventListener('click', (event) => {
   });
 });
 
+document.querySelectorAll('[data-order-delivery]').forEach((delivery) => {
+	const toggle = delivery.querySelector('[data-delivery-toggle]');
+	const city = delivery.querySelector('[data-delivery-city]');
 
+	function syncCity() {
+		city.disabled = !toggle.checked;
+		city.required = toggle.checked;
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const inewsSwiper = new Swiper(".inews__slider", {
-	slidesPerView: 4,
-	spaceBetween: 32,
-	breakpoints: {
-		320: {
-			slidesPerView: 1.15,
-			spaceBetween: 20,
-		},
-		575: {
-			slidesPerView: 1.65,
-		},
-		768: {
-			slidesPerView: 2,
-		},
-		992: {
-			slidesPerView: 3,
-		},
-		1199: {
-			slidesPerView: 4,
-		},
-					
-	},
+	toggle.addEventListener('change', syncCity);
+	window.addEventListener('pageshow', syncCity);
+	syncCity();
 });
 
-const ireviewsSwiper = new Swiper(".ireviews__slider", {
-	slidesPerView: 3,
-	spaceBetween: 32,
-	navigation: {
-		nextEl: ".ireviews .swiper-button-next",
-		prevEl: ".ireviews .swiper-button-prev",
-	},
-	breakpoints: {
-		320: {
-			slidesPerView: 1,
-			
-		},
-		575: {
-			slidesPerView: 1,
-		},
-		768: {
-			slidesPerView: 2,
-		},
-		992: {
-			slidesPerView: 3,
-		},
-					
-	},
+
+
+
+
+
+document.querySelectorAll('.account').forEach((account) => {
+	const collator = new Intl.Collator('ru', { numeric: true, sensitivity: 'base' });
+
+	function sortRows(body, rows, getValue, direction, compare) {
+		const sortedRows = rows.map((row) => ({ row, value: getValue(row) }));
+
+		sortedRows.sort((first, second) => {
+			if (first.value === '') return second.value === '' ? 0 : 1;
+			if (second.value === '') return -1;
+
+			const result = compare(first.value, second.value);
+			return direction === 'desc' ? -result : result;
+		});
+
+		body.append(...sortedRows.map(({ row }) => row));
+	}
+
+	const ordersBody = account.querySelector('.account-orders__table tbody');
+	const originalOrders = Array.from(ordersBody.rows);
+	const orderSelects = account.querySelectorAll('[data-order-sort]');
+
+	orderSelects.forEach((select) => {
+		select.addEventListener('change', () => {
+			orderSelects.forEach((other) => {
+				if (other !== select) other.value = '';
+			});
+
+			// Строки, которые обработчик успел удалить, обратно не добавляем.
+			const rows = originalOrders.filter((row) => row.parentElement === ordersBody);
+
+			if (select.value === '') {
+				ordersBody.append(...rows);
+				return;
+			}
+
+			sortRows(
+				ordersBody,
+				rows,
+				(row) => row.dataset[select.dataset.orderSort] ?? '',
+				select.value,
+				collator.compare
+			);
+		});
+	});
+
+	const favoritesTable = account.querySelector('.account-favorites__table');
+	const favoriteSortButtons = favoritesTable.querySelectorAll('[data-favorite-sort]');
+
+	favoriteSortButtons.forEach((button) => {
+		button.addEventListener('click', () => {
+			const header = button.closest('th');
+			const direction = header.getAttribute('aria-sort') === 'ascending' ? 'desc' : 'asc';
+			const previousHeader = favoritesTable.querySelector('th[aria-sort]');
+			const body = favoritesTable.tBodies[0];
+			const compare = button.dataset.favoriteSort === 'number'
+				? (first, second) => Number(first) - Number(second)
+				: collator.compare;
+
+			sortRows(body, Array.from(body.rows), (row) => {
+				const cell = row.cells[header.cellIndex];
+				return cell?.dataset.sortValue ?? cell?.textContent.trim() ?? '';
+			}, direction, compare);
+
+			previousHeader?.removeAttribute('aria-sort');
+			header.setAttribute('aria-sort', direction === 'asc' ? 'ascending' : 'descending');
+		});
+	});
+
+	const profile = account.querySelector('.account-profile');
+	const profileForm = profile.querySelector('.account-profile__form');
+	const profileField = profileForm.elements.namedItem('profile_field');
+	const profileValue = profileForm.elements.namedItem('profile_value');
+	let currentEditButton;
+
+	profile.addEventListener('click', (event) => {
+		const button = event.target.closest('[data-profile-field]');
+		if (!button) return;
+
+		if (currentEditButton) currentEditButton.hidden = false;
+		currentEditButton = button;
+
+		profileField.value = button.dataset.profileField;
+		profileValue.type = button.dataset.inputType ?? 'text';
+		profileValue.value = button.parentElement.querySelector('strong').textContent.trim();
+		profileValue.setAttribute('aria-label', button.closest('.account-profile__row').querySelector('dt').textContent);
+
+		button.hidden = true;
+		button.after(profileForm);
+		profileForm.hidden = false;
+		profileValue.focus();
+	});
+
+	profileForm.querySelector('[data-profile-cancel]').addEventListener('click', () => {
+		profileForm.hidden = true;
+		currentEditButton.hidden = false;
+		currentEditButton.focus();
+		currentEditButton = null;
+	});
 });
+
+
+
+
+
+
+
+
+
 
 const clientsSwiper = new Swiper(".clients-slider", {
 	slidesPerView: 6,
@@ -298,36 +358,6 @@ const productSliderTop = new Swiper('.main-slider', {
 
 
 
-// --- FAQ ---
-
-if (document.querySelector(".ifaq__item")) {
-	const faqItems = document.querySelectorAll(".ifaq__item");
-
-	faqItems.forEach(item => {
-		const question = item.querySelector(".question");
-		const answer = item.querySelector(".answer");
-
-		answer.style.maxHeight = "0";
-		answer.style.overflow = "hidden";
-		answer.style.transition = "max-height 0.4s ease";
-
-		question.addEventListener("click", () => {
-			const isActive = item.classList.contains("active");
-
-			// закрываем все открытые
-			faqItems.forEach(i => {
-				i.classList.remove("active");
-				i.querySelector(".answer").style.maxHeight = "0";
-			});
-
-			// если кликнули не по активному — открываем
-			if (!isActive) {
-				item.classList.add("active");
-				answer.style.maxHeight = answer.scrollHeight + "px";
-			}
-		});
-	});
-}
 
 // --- COOKIE ---
 
@@ -358,47 +388,8 @@ if (document.querySelector(".ifaq__item")) {
 //	return match ? match[2] : null;
 //}
 
-// functions
-//if (document.querySelector('.promo')) {
-//	setPaginationPositionPromoSlide();
-	
-//}
 
-// --- адаптив
-// выравнивание в верстке пагинации - слайдер на главной
-//function setPaginationPositionPromoSlide() {
-//	const promo = document.querySelector('.promo'),
-//		promoImageCoords = promo.querySelector('.promo__img').getBoundingClientRect(),
-//		promoInfoCoords  = promo.querySelector('.promo__info').getBoundingClientRect(),
-//		promoPagination = promo.querySelector('.swiper-pagination'),
-//		promoNav = promo.querySelector('.promo__slider-nav');
-	
-//	promoPagination.style.left = promoImageCoords.width + 91 + "px";
-//	if (document.documentElement.clientWidth > 1600) {
-//			promoNav.style.left = promoInfoCoords.right - 152 + "px";
-//	}
-//	if (document.documentElement.clientWidth < 1199 ) {
-//		promoPagination.style.left = promoImageCoords.width + 40 + "px";
-//	}
-//	if (document.documentElement.clientWidth < 767) {
-//		promoPagination.style.left =  40 + "px";
-//	}
-	
-//}
-//function setBtnMorePosition() {
-//	const newsBtn = document.querySelector('.inews__btn');
-//	const newsContainer = document.querySelector('.inews .container');
-//	const ireviewsBtn = document.querySelector('.ireviews__btn');
-//	const ireviewsContainer = document.querySelector('.ireviews .container');
-	
-//	if (document.querySelector('.inews__btn') && document.documentElement.clientWidth < 575) {
-//		newsContainer.append(newsBtn);
-//	}
-//	if (document.querySelector('.ireviews__btn') && document.documentElement.clientWidth < 575) {
-//		ireviewsContainer.append(ireviewsBtn);
-//	}
-//}
-//setBtnMorePosition();
+
 
 
 if (document.querySelector('.filter') && document.documentElement.clientWidth < 992) {
@@ -529,6 +520,3 @@ mobilCatalogBtn.addEventListener('click', () => {
 	}
 	
 })
-window.addEventListener("resize", setPaginationPositionPromoSlide);
-window.addEventListener("resize", setBtnMorePosition);
-

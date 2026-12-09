@@ -1,0 +1,106 @@
+@media (max-width: 575.98px) {
+	.requisites__tabs.nav { grid-auto-columns: 142px; }
+		.requisites__tab { min-height: 66px; padding: 8px 12px; }
+			.requisites__tab img { height: 46px; }
+	.requisites__content { margin-top: 12px; }
+		.requisites__row { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 9px 0; border-bottom: 1px solid var(--requisites-border); }
+			.requisites__row dt, .requisites__row dd { padding: 0; border: 0; }
+			.requisites__row dt { color: #595959; }
+}
+
+
+
+
+
+
+
+@media (max-width: 767.98px) {
+	.account-orders__sort-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+
+
+
+
+
+
+
+@media (min-width: 768px) {
+	.order-delivery__layout { flex-direction: row; align-items: stretch; gap: 16px; }
+		.order-delivery__note { padding-inline-start: 16px; border-inline-start: 1px solid #CCC; }
+}
+
+@media (max-width: 575.98px) {
+	.order__actions { flex-direction: column; align-items: stretch; }
+}
+
+@media (min-width: 576px) {
+  .product-controls {
+    max-width: 280px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-list[data-view="list"] .product-item--offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 24px;
+    padding: 15px;
+  }
+
+  .product-list[data-view="list"] .product-item__media {
+    align-content: space-between;
+  }
+
+  .product-list[data-view="list"] .product-item__purchase {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 576px) {
+  .product-controls {
+    max-width: 280px;
+  }
+}
+
+@media (min-width: 992px) {
+  .product-card__layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 30px;
+  }
+
+  .product-card__purchase {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1400px) {
+  .product-card__container {
+    --bs-gutter-x: 30px;
+    max-width: 1440px;
+  }
+
+  .product-card__layout {
+    grid-template-columns: minmax(0, 50fr) minmax(0, 57fr) 280px;
+  }
+
+  .product-card__purchase {
+    grid-column: auto;
+  }
+}
+
+
+
+@media (min-width: 1200px) {
+	.footer__menus { padding-top: 20px; }
+	.footer__app { max-width: 286px; margin-left: auto; }
+	.footer__holding { margin-right: auto; }
+}
+
+@media (max-width: 575.98px) {
+	.footer { padding: 18px; border-radius: 16px; }
+	.footer__head { margin-bottom: 20px; }
+	.footer__groups + .footer__groups { margin-top: 24px; }
+	.footer__app { min-height: auto; }
+	.footer__stores { gap: 8px; }
+}
