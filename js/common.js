@@ -295,7 +295,37 @@ document.querySelectorAll('.account').forEach((account) => {
 
 
 
+document.querySelectorAll('[data-auth-form]').forEach((form) => {
+	const consent = form.querySelector('[data-auth-consent]');
+	const submit = form.querySelector('[data-auth-submit]');
+	const conditionalFields = form.querySelectorAll('[data-client-types]');
 
+	function syncForm() {
+		submit.disabled = !consent.checked;
+
+		const clientType = form.elements.namedItem('client_type')?.value;
+
+		conditionalFields.forEach((field) => {
+			const isVisible = field.dataset.clientTypes.split(' ').includes(clientType);
+			const input = field.querySelector('input');
+
+			field.hidden = !isVisible;
+			input.disabled = !isVisible;
+			input.required = isVisible;
+		});
+	}
+
+	form.addEventListener('change', (event) => {
+		if (event.target === consent || event.target.name === 'client_type') {
+			syncForm();
+		}
+	});
+
+	form.addEventListener('reset', () => requestAnimationFrame(syncForm));
+	window.addEventListener('pageshow', syncForm);
+
+	syncForm();
+});
 
 
 
