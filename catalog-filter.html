@@ -19,19 +19,6 @@
 </head>
 
 <body>
-	<!--<div class="loader"></div>
-	<div id="preloader">
-    <div class="loader-wrapper">
-        <div class="loader-logo">
-            <svg viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="55" stroke="#FA351D" stroke-width="6" fill="none" class="circle-anim"/>
-                <circle cx="60" cy="60" r="30" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.8"/>
-                <circle cx="60" cy="60" r="10" fill="#FA351D"/>
-            </svg>
-        </div>
-        <div class="loader-text">Загрузка…</div>
-    </div>
-	</div>-->
 	<header class="header">
 		<div class="header__top">
 			<div class="container">
@@ -88,6 +75,9 @@
 					<div class="header__col-btn col-btn col-auto">
 						<button class="btn btn-secondary -fs-14" data-bs-toggle="modal" data-bs-target="#callback">Заказать звонок</button>
 					</div>
+					<div class="header__col-burger col-burger col-auto">
+						<button class="btn btn-burger js-toggle-menu" > </button>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -97,7 +87,11 @@
 					<div class="header__col-catalog col-auto">
 						<div class="header-catalog">
 							<button class="btn js-open-header-catalog header-catalog__btn btn-reset">
-								<span class="header-catalog__lines"></span>
+								<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M9.25 14.5C10.0784 14.5 10.75 15.1716 10.75 16C10.75 16.8284 10.0784 17.5 9.25 17.5H2.75C1.92157 17.5 1.25 16.8284 1.25 16C1.25 15.1716 1.92157 14.5 2.75 14.5H9.25Z" fill="white"/>
+										<path d="M14.25 9.5C15.0784 9.5 15.75 10.1716 15.75 11C15.75 11.8284 15.0784 12.5 14.25 12.5H2.75C1.92157 12.5 1.25 11.8284 1.25 11C1.25 10.1716 1.92157 9.5 2.75 9.5H14.25Z" fill="white"/>
+										<path d="M19.3496 4.5C20.1228 4.5 20.75 5.12719 20.75 5.90039C20.7498 6.67341 20.1227 7.2998 19.3496 7.2998H2.65039C1.87732 7.2998 1.25021 6.67341 1.25 5.90039C1.25 5.12719 1.87719 4.5 2.65039 4.5H19.3496Z" fill="white"/>
+									</svg>
 								Каталог
 							</button>
 							<div class="catalog-menu js-catalog-menu">
@@ -281,7 +275,12 @@
 							</div>
 							<div class="mobil-drop" id="mobil-menu">
 								<button class="btn header-catalog__btn js-open-mobil-catalog">
-									<span class="header-catalog__lines"></span>
+									<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M9.25 14.5C10.0784 14.5 10.75 15.1716 10.75 16C10.75 16.8284 10.0784 17.5 9.25 17.5H2.75C1.92157 17.5 1.25 16.8284 1.25 16C1.25 15.1716 1.92157 14.5 2.75 14.5H9.25Z" fill="white"/>
+										<path d="M14.25 9.5C15.0784 9.5 15.75 10.1716 15.75 11C15.75 11.8284 15.0784 12.5 14.25 12.5H2.75C1.92157 12.5 1.25 11.8284 1.25 11C1.25 10.1716 1.92157 9.5 2.75 9.5H14.25Z" fill="white"/>
+										<path d="M19.3496 4.5C20.1228 4.5 20.75 5.12719 20.75 5.90039C20.7498 6.67341 20.1227 7.2998 19.3496 7.2998H2.65039C1.87732 7.2998 1.25021 6.67341 1.25 5.90039C1.25 5.12719 1.87719 4.5 2.65039 4.5H19.3496Z" fill="white"/>
+									</svg>
+
 									Каталог
 								</button>
 								<div class="catalog-drop">
@@ -429,7 +428,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="header__col-search col-6">
+					<div class="header__col-search col-auto">
 						<form class="header__search">
 							<input placeholder="Поиск по каталогу" autocomplete="off" class="header__search-input"
 								type="search" name="search" id="search">
@@ -444,18 +443,6 @@
 							<a href="#" class="btn black header__lk">Войти</a>
 						</div>
 					</div>
-					
-					
-
-					<!--<div class="header__col-navbar col-auto col-md-5 col-xl-auto">
-							<nav class="header__nav navbar navbar-expand-md">
-								<button class="header__burger btn btn-burger js-toggle-menu">
-									<span></span>
-								</button>
-								
-							</nav>
-						</div>-->
-
 				</div>
 			</div>
 		</div>
@@ -480,9 +467,9 @@
 				
 				<div class="catalog__wrap pt-40">
 					<div class="row catalog-wrap">
-						<div class="catalog__sidebar col-12 col-lg-4 col-xl-3">
+						<div class="catalog__sidebar d-none d-lg-block col-lg-4 col-xl-3">
 							<div class="catalog__filter filter">
-    						<form id="catalog-filter" method="get" class="filter__form">
+    						<form class="filter__form -fw-500" id="catalog-filter" method="get">
 									<!-- Марка -->
 									<div class="filter__item">
 										<button type="button" class="filter__toggle" id="filter-brand-toggle" aria-expanded="false" aria-controls="filter-brand" >
@@ -493,49 +480,94 @@
 										</button>
 										<div class="filter__panel" id="filter-brand">
 											<div class="filter__options" role="group" aria-labelledby="filter-brand-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="brand[]" value="ppgng-hf">
-													<span class="filter__option-text">ППГнг(А)-HF</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="brand[]" value="vbbshv">
-													<span class="filter__option-text">ВБбШв</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="brand[]" value="brand-3">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="brand[]" value="brand-4">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="7">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" aria-label="Поиск по значениям: Марка" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-brand-values">
+																<label class="filter__option">
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="SIF">
+																		<span class="filter__option-text">SIF</span>
+																</label>
+																<label class="filter__option">
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="H07V-K">
+																		<span class="filter__option-text">H07V-K</span>
+																</label>
+																<label class="filter__option">
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="КОАКСИАЛЬНЫЙ">
+																		<span class="filter__option-text">КОАКСИАЛЬНЫЙ</span>
+																</label>
+																<label class="filter__option">
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="PTFE-провода">
+																		<span class="filter__option-text">PTFE-провода</span>
+																</label>
+																<label class="filter__option">
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="HELUTHERM 145">
+																		<span class="filter__option-text">HELUTHERM 145</span>
+																</label>
+																<label class="filter__option">
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="FEP-провод">
+																		<span class="filter__option-text">FEP-провод</span>
+																</label>
+																<label class="filter__option">
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="UNIPUR">
+																		<span class="filter__option-text">UNIPUR</span>
+																</label>
+																<label class="filter__option" hidden>
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="КГ">
+																		<span class="filter__option-text">КГ</span>
+																</label>
+																<label class="filter__option" hidden>
+																		<input class="filter__checkbox" type="checkbox" name="brand[]" value="ВВГнг-LS">
+																		<span class="filter__option-text">ВВГнг-LS</span>
+																</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-brand-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 									<!-- Цена -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-price" >
+                    <button class="filter__toggle" type="button" id="filter-price-toggle"
+                            aria-expanded="true" aria-controls="filter-price">
 											<span class="filter__name -fs-16 -fw-700">Цена</span>
-											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+												<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
-										</button>
-										<div class="filter__panel" id="filter-price">
+                    </button>
+                    <div class="filter__panel" id="filter-price">
 											<div class="filter__options" role="group" aria-labelledby="filter-price-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="price[]" value="price-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="price[]" value="price-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
+												<div class="filter__body">
+													<div class="filter__price">
+															<div class="filter__ranges">
+																	<div class="filter__rail" aria-hidden="true"></div>
+																	<input class="filter__range" type="range" min="10.94" max="105000" step="0.01" value="10.94" data-price-range="min">
+																	<input class="filter__range" type="range" min="10.94" max="105000" step="0.01" value="79856.68" data-price-range="max">
+															</div>
+															<div class="filter__price-fields">
+																	<label class="filter__price-field">
+																		<span>от</span>
+																		<input class="filter__input" type="number" inputmode="decimal" min="10.94" max="105000" step="0.01" name="price_min" value="10.94" aria-label="Цена от" data-price-field="min">
+																	</label>
+																	<label class="filter__price-field">
+																			<span>до</span>
+																			<input class="filter__input" type="number" inputmode="decimal" min="10.94" max="105000" step="0.01" name="price_max" value="79856.68" aria-label="Цена до" data-price-field="max">
+																	</label>
+															</div>
+													</div>
+												</div>
 											</div>
-										</div>
-									</div>
+                    </div>
+                	</div>
 									<!-- Изоляция -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-isolation" >
+										<button class="filter__toggle" type="button" id="filter-isolation-toggle"
+                            aria-expanded="true" aria-controls="filter-isolation">
 											<span class="filter__name -fs-16 -fw-700">Изоляция</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -543,365 +575,904 @@
 										</button>
 										<div class="filter__panel" id="filter-isolation">
 											<div class="filter__options" role="group" aria-labelledby="filter-isolation-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="isolation[]" value="isolation-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="isolation[]" value="isolation-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="isolation[]" value="isolation-3">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="isolation[]" value="isolation-4">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-isolation-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-1">
+																<span class="filter__option-text">пластмассовая</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-2">
+																<span class="filter__option-text">пвх</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-3">
+																<span class="filter__option-text">полимерная</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-4">
+																<span class="filter__option-text">резиновая</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-5">
+																<span class="filter__option-text">кремнийорганическая резина</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-6">
+																<span class="filter__option-text">полиэтиленовая</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-7">
+																<span class="filter__option-text">силиконовая</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-8">
+																<span class="filter__option-text">PVC</span>
+															</label>
+															<label class="filter__option" hidden>
+																<input class="filter__checkbox" type="checkbox" name="isolation[]" value="isolation-9">
+																<span class="filter__option-text">фторопластовая</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-isolation-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 									<!-- Растягивающее усилие, кН -->
+									 
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-tensileforce" >
+										<button class="filter__toggle" type="button" id="filter-tensileforce-toggle"
+                            aria-expanded="true" aria-controls="filter-tensileforce">
 											<span class="filter__name -fs-16 -fw-700">Растягивающее усилие, кН</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-tensileforce">
 											<div class="filter__options" role="group" aria-labelledby="filter-tensileforce-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="tensileforce[]" value="tensileforce-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="tensileforce[]" value="tensileforce-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="tensileforce[]" value="tensileforce-3">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="tensileforce[]" value="tensileforce-4">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-isolation-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="1,5">
+																<span class="filter__option-text">1,5</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="2,7">
+																<span class="filter__option-text">2,7</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="7">
+																<span class="filter__option-text">7</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="4">
+																<span class="filter__option-text">4</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="6">
+																<span class="filter__option-text">6</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="20">
+																<span class="filter__option-text">20</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="0,4">
+																<span class="filter__option-text">0,4</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="10">
+																<span class="filter__option-text">10</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="tensileforce[]" value="11">
+																<span class="filter__option-text">11</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-tensileforce-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 									<!-- Исполнение -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-rendition" >
+										<button class="filter__toggle" type="button" id="filter-rendition-toggle"
+                            aria-expanded="true" aria-controls="filter-rendition">
 											<span class="filter__name -fs-16 -fw-700">Исполнение</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-rendition">
 											<div class="filter__options" role="group" aria-labelledby="filter-rendition-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="rendition[]" value="rendition-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="rendition[]" value="rendition-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="rendition[]" value="rendition-3">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="rendition[]" value="rendition-4">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-isolation-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="rendition[]" value="изолированный">
+																<span class="filter__option-text">изолированный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="rendition[]" value="многожильный">
+																<span class="filter__option-text">многожильный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="rendition[]" value="гибкий">
+																<span class="filter__option-text">гибкий</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="rendition[]" value="негорючий">
+																<span class="filter__option-text">негорючий</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="rendition[]" value="многопроволочный">
+																<span class="filter__option-text">многопроволочный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="rendition[]" value="круглый">
+																<span class="filter__option-text">круглый</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="rendition[]" value="луженый">
+																<span class="filter__option-text">луженый</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="rendition[]" value="морозостойкий">
+																<span class="filter__option-text">морозостойкий</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-rendition-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 									<!-- Тип -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-type" >
+										<button class="filter__toggle" type="button" id="filter-type-toggle"
+                            aria-expanded="true" aria-controls="filter-type">
 											<span class="filter__name -fs-16 -fw-700">Тип</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-type">
 											<div class="filter__options" role="group" aria-labelledby="filter-type-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="type[]" value="type-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="type[]" value="type-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-type-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="импортный">
+																<span class="filter__option-text">импортный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="импортный">
+																<span class="filter__option-text">импортный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="электрические">
+																<span class="filter__option-text">электрические</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="монтажный">
+																<span class="filter__option-text">монтажный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="аналоговый">
+																<span class="filter__option-text">аналоговый</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="управления">
+																<span class="filter__option-text">управления</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="универсальный">
+																<span class="filter__option-text">универсальный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="сигнальный">
+																<span class="filter__option-text">сигнальный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="type[]" value="контрольный">
+																<span class="filter__option-text">контрольный</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-type-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 									<!-- Количество пар -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-quantity" >
+										<button class="filter__toggle" type="button" id="filter-quantity-toggle"
+                            aria-expanded="true" aria-controls="filter-quantity">
 											<span class="filter__name -fs-16 -fw-700">Количество пар</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-quantity">
 											<div class="filter__options" role="group" aria-labelledby="filter-quantity-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="quantity[]" value="quantity-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="quantity[]" value="quantity-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-quantity-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="1">
+																<span class="filter__option-text">1</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="2">
+																<span class="filter__option-text">2</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="3">
+																<span class="filter__option-text">3</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="4">
+																<span class="filter__option-text">4</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="5">
+																<span class="filter__option-text">5</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="6">
+																<span class="filter__option-text">6</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="7">
+																<span class="filter__option-text">7</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="8">
+																<span class="filter__option-text">8</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="quantity[]" value="9">
+																<span class="filter__option-text">9</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-quantity-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 									<!-- Калибр (AWG) -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-awg" >
+										<button class="filter__toggle" type="button" id="filter-awg-toggle"
+                            aria-expanded="true" aria-controls="filter-awg">
 											<span class="filter__name -fs-16 -fw-700">Калибр (AWG)</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-awg">
 											<div class="filter__options" role="group" aria-labelledby="filter-awg-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="awg[]" value="awg-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="awg[]" value="awg-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-awg-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="awg[]" value="24">
+																<span class="filter__option-text">24</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="awg[]" value="23">
+																<span class="filter__option-text">23</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="awg[]" value="26">
+																<span class="filter__option-text">26</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="awg[]" value="10">
+																<span class="filter__option-text">10</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="awg[]" value="12">
+																<span class="filter__option-text">12</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="awg[]" value="22">
+																<span class="filter__option-text">22</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="awg[]" value="20">
+																<span class="filter__option-text">20</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="awg[]" value="18">
+																<span class="filter__option-text">18</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-awg-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 									<!-- Производитель -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-manufacturer" >
+										<button class="filter__toggle" type="button" id="filter-manufacturer-toggle"
+                            aria-expanded="true" aria-controls="filter-manufacturer">
 											<span class="filter__name -fs-16 -fw-700">Производитель</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-manufacturer">
 											<div class="filter__options" role="group" aria-labelledby="filter-manufacturer-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="manufacturer[]" value="manufacturer-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="manufacturer[]" value="manufacturer-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-manufacturer-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="manufacturer[]" value="Helukabel">
+																<span class="filter__option-text">Helukabel</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="manufacturer[]" value="Lapp">
+																<span class="filter__option-text">Lapp</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="manufacturer[]" value="Kabeltec">
+																<span class="filter__option-text">Kabeltec</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="manufacturer[]" value="TKD KABEL">
+																<span class="filter__option-text">TKD KABEL</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="manufacturer[]" value="Klaus Faber AG">
+																<span class="filter__option-text">Klaus Faber AG</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="manufacturer[]" value="Орловский кабельный завод">
+																<span class="filter__option-text">Орловский кабельный завод</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="manufacturer[]" value="PRAKAB">
+																<span class="filter__option-text">PRAKAB</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="manufacturer[]" value="Unika">
+																<span class="filter__option-text">Unika</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-manufacturer-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
+
 									<!-- Максимальная температура эксплуатации, ºС -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-maxt" >
+										<button class="filter__toggle" type="button" id="filter-maxt-toggle"
+                            aria-expanded="true" aria-controls="filter-maxt">
 											<span class="filter__name -fs-16 -fw-700">Максимальная температура эксплуатации, ºС</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-maxt">
 											<div class="filter__options" role="group" aria-labelledby="filter-maxt-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="maxt[]" value="maxt-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="maxt[]" value="maxt-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-maxt-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="maxt[]" value="205">
+																<span class="filter__option-text">+ 205 (неподвижное применение)</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="maxt[]" value="260">
+																<span class="filter__option-text">+ 260 (неподвижное применение), +300 (кратковременно)</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="maxt[]" value="70">
+																<span class="filter__option-text">+70 (ограниченная подвижность)</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="maxt[]" value="80">
+																<span class="filter__option-text">+80 (неподвижная прокладка)</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="maxt[]" value="90">
+																<span class="filter__option-text">90</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="maxt[]" value="40">
+																<span class="filter__option-text">40</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="maxt[]" value="45">
+																<span class="filter__option-text">45</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-maxt-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
+
 									<!-- Оболочка -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-shell" >
+										<button class="filter__toggle" type="button" id="filter-shell-toggle"
+                            aria-expanded="true" aria-controls="filter-shell">
 											<span class="filter__name -fs-16 -fw-700">Оболочка</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-shell">
 											<div class="filter__options" role="group" aria-labelledby="filter-shell-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="shell[]" value="shell-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="shell[]" value="shell-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-shell-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="shell[]" value="ПВХ пластикат">
+																<span class="filter__option-text">ПВХ пластикат</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="shell[]" value="ПВХ">
+																<span class="filter__option-text">ПВХ</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="shell[]" value="полиэтиленовая">
+																<span class="filter__option-text">полиэтиленовая</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="shell[]" value="резина">
+																<span class="filter__option-text">резина</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="shell[]" value="Полиуретан">
+																<span class="filter__option-text">Полиуретан</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="shell[]" value="фторопластовая">
+																<span class="filter__option-text">фторопластовая</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="shell[]" value="TMPU">
+																<span class="filter__option-text">TMPU</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="shell[]" value="полимерная композиция">
+																<span class="filter__option-text">полимерная композиция</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-shell-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 									<!-- Условия прокладки -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-inst" >
+										<button class="filter__toggle" type="button" id="filter-inst-toggle"
+                            aria-expanded="true" aria-controls="filter-inst">
 											<span class="filter__name -fs-16 -fw-700">Условия прокладки</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-inst">
 											<div class="filter__options" role="group" aria-labelledby="filter-inst-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="inst[]" value="inst-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="inst[]" value="inst-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-inst-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="inst[]" value="внутренний">
+																<span class="filter__option-text">внутренний</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="inst[]" value="внешний">
+																<span class="filter__option-text">внешний</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="inst[]" value="трубы">
+																<span class="filter__option-text">трубы</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="inst[]" value="кабельные каналы">
+																<span class="filter__option-text">кабельные каналы</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="inst[]" value="кабельная канализация">
+																<span class="filter__option-text">кабельная канализация</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="inst[]" value="грунт">
+																<span class="filter__option-text">грунт</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="inst[]" value="тоннель">
+																<span class="filter__option-text">тоннель</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="inst[]" value="коллектор">
+																<span class="filter__option-text">коллектор</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-inst-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
+
 									<!-- Применение -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-use" >
+										<button class="filter__toggle" type="button" id="filter-use-toggle"
+                            aria-expanded="true" aria-controls="filter-use">
 											<span class="filter__name -fs-16 -fw-700">Применение</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-use">
 											<div class="filter__options" role="group" aria-labelledby="filter-use-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="use[]" value="use-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="use[]" value="use-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-use-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="use[]" value="улица">
+																<span class="filter__option-text">улица</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="use[]" value="для оборудования">
+																<span class="filter__option-text">для оборудования</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="use[]" value="питания">
+																<span class="filter__option-text">питания</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="use[]" value="для трансформатора">
+																<span class="filter__option-text">для трансформатора</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="use[]" value="двигатель">
+																<span class="filter__option-text">двигатель</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="use[]" value="подвижные механизмы">
+																<span class="filter__option-text">подвижные механизмы</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-use-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
+
 									<!-- Материал жилы -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-material" >
+										<button class="filter__toggle" type="button" id="filter-material-toggle"
+                            aria-expanded="true" aria-controls="filter-material">
 											<span class="filter__name -fs-16 -fw-700">Материал жилы</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-material">
 											<div class="filter__options" role="group" aria-labelledby="filter-material-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="material[]" value="material-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="material[]" value="material-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-use-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="material[]" value="медь">
+																<span class="filter__option-text">медь</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="material[]" value="алюминий">
+																<span class="filter__option-text">алюминий</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="material[]" value="сталь">
+																<span class="filter__option-text">сталь</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="material[]" value="CCS">
+																<span class="filter__option-text">CCS</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="material[]" value="хромель">
+																<span class="filter__option-text">хромель</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="material[]" value="копель">
+																<span class="filter__option-text">копель</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="material[]" value="алюмель">
+																<span class="filter__option-text">алюмель</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="material[]" value="константан">
+																<span class="filter__option-text">константан</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-material-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
+
 									<!-- Волновое сопротивление, Ом -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-impedance" >
+										<button class="filter__toggle" type="button" id="filter-impedance-toggle"
+                            aria-expanded="true" aria-controls="filter-impedance">
 											<span class="filter__name -fs-16 -fw-700">Волновое сопротивление, Ом</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-impedance">
 											<div class="filter__options" role="group" aria-labelledby="filter-impedance-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="impedance[]" value="impedance-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="impedance[]" value="impedance-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-impedance-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="50 Ом">
+																<span class="filter__option-text">50 Ом</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="50">
+																<span class="filter__option-text">50</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="70 Ом">
+																<span class="filter__option-text">70 Ом</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="75">
+																<span class="filter__option-text">75</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="78 Ом">
+																<span class="filter__option-text">78 Ом</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="80 Ом">
+																<span class="filter__option-text">80 Ом</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="80 Ом">
+																<span class="filter__option-text">80 Ом</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="93 Ом">
+																<span class="filter__option-text">93 Ом</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="impedance[]" value="100 Ом">
+																<span class="filter__option-text">100 Ом</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-impedance-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
+
 									<!-- Сечение кабеля -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-cross" >
+										<button class="filter__toggle" type="button" id="filter-cross-toggle"
+                            aria-expanded="true" aria-controls="filter-cross">
 											<span class="filter__name -fs-16 -fw-700">Сечение кабеля</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-cross">
 											<div class="filter__options" role="group" aria-labelledby="filter-cross-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="cross[]" value="cross-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="cross[]" value="cross-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-cross-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="cross[]" value="1">
+																<span class="filter__option-text">1</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="cross[]" value="1,5">
+																<span class="filter__option-text">1,5</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="cross[]" value="0,75">
+																<span class="filter__option-text">0,75</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="cross[]" value="0,5">
+																<span class="filter__option-text">0,5</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="cross[]" value="2,5">
+																<span class="filter__option-text">2,5</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="cross[]" value="4">
+																<span class="filter__option-text">4</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="cross[]" value="6">
+																<span class="filter__option-text">6</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="cross[]" value="50">
+																<span class="filter__option-text">50</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-cross-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
+										
 									<!-- Цвет -->
 									<div class="filter__item">
-										<button type="button" class="filter__toggle" aria-expanded="false" aria-controls="filter-color" >
+										<button class="filter__toggle" type="button" id="filter-color-toggle"
+                            aria-expanded="true" aria-controls="filter-color">
 											<span class="filter__name -fs-16 -fw-700">Цвет</span>
 											<svg class="filter__icon" width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M1 1L5.5 5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 											</svg>
 										</button>
+
 										<div class="filter__panel" id="filter-color">
 											<div class="filter__options" role="group" aria-labelledby="filter-color-toggle">
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="color[]" value="color-1">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												<label class="filter__option">
-													<input type="checkbox" class="filter__checkbox" name="color[]" value="color-2">
-													<span class="filter__option-text">Название фильтра</span>
-												</label>
-												
+												<div class="filter__body">
+													<div class="filter__values" data-filter-limit="8">
+														<div class="filter__search">
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
+																<img src="i/fsearch.svg" width="18" height="18" alt="">
+														</div>
+														<div class="filter__list" id="filter-color-values">
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="color[]" value="серый">
+																<span class="filter__option-text">серый</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="color[]" value="чёрный">
+																<span class="filter__option-text">чёрный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="color[]" value="белый">
+																<span class="filter__option-text">белый</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="color[]" value="жёлтый">
+																<span class="filter__option-text">жёлтый</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="color[]" value="синий">
+																<span class="filter__option-text">синий</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="color[]" value="красный">
+																<span class="filter__option-text">красный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="color[]" value="зелёный">
+																<span class="filter__option-text">зелёный</span>
+															</label>
+															<label class="filter__option">
+																<input class="filter__checkbox" type="checkbox" name="color[]" value="коричневый">
+																<span class="filter__option-text">коричневый</span>
+															</label>
+														</div>
+														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-color-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
+													</div>
+												</div>
 											</div>
 										</div>
 									</div>
 
 
- 
-									<!--<div class="filter__res">
-										<div class="filter__res-text">Найдено: 8 товаров</div>
-										<a href="#" class="filter__res-link">Показать</a>
-									</div>-->
-									<!--<div class="filter__bottom">
-										<button class="btn btn-secondary w-100 mb-2">Применить</button>
-										<button class="btn btn-third w-100">Сбросить</button>
-									</div>-->
 								</form>
 							</div>
 						</div>
 						<div class="catalog__content col-12 col-lg-8 col-xl-9">
 							<!-- quick-filters -->
 							<div class="catalog__quick-filters quick-filters row g-3 pb-30"
-               role="group" aria-label="Быстрые фильтры">
+               role="group">
 
 								<div class="quick-filters__group col-12 col-xl-6">
 									<div class="quick-filters__title -fs-16 -fw-700">Сечение жил</div>
@@ -1055,10 +1626,34 @@
 
 							</div>
 
+							<div class="catalog__mobile-tools d-flex d-lg-none" role="group">
+								<button type="button" class="btn btn-third catalog__filter-button" data-bs-toggle="modal"
+										data-bs-target="#catalogFilterModal" aria-haspopup="dialog" aria-label="Фильтр">
+									<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M13.8462 12.4615C14.8886 12.4615 15.7961 13.0377 16.2686 13.8887H16.7073C17.4211 13.8887 18 14.4903 18 15.2314C17.9997 15.9724 17.4209 16.5728 16.7073 16.5728H16.2686C15.7961 17.4238 14.8886 18 13.8462 18C12.8037 18 11.8962 17.4238 11.4238 16.5728H1.29267C0.579133 16.5728 0.000302274 15.9724 0 15.2314C0 14.4903 0.578946 13.8887 1.29267 13.8887H11.4238C11.8962 13.0377 12.8037 12.4615 13.8462 12.4615Z" fill="white"/>
+										<path d="M9 6.23077C10.0424 6.23077 10.9499 6.80694 11.4224 7.65798H16.7073C17.4211 7.65798 18 8.2595 18 9.00068C17.9997 9.74158 17.4209 10.342 16.7073 10.342H11.4224C10.9499 11.1931 10.0424 11.7692 9 11.7692C7.95759 11.7692 7.05009 11.1931 6.5776 10.342H1.29267C0.579133 10.342 0.000302274 9.74158 0 9.00068C0 8.2595 0.578946 7.65798 1.29267 7.65798H6.5776C7.05009 6.80694 7.95759 6.23077 9 6.23077Z" fill="white"/>
+										<path d="M4.84615 0C5.88856 0 6.79606 0.576167 7.26855 1.42721H16.7073C17.4211 1.42721 18 2.02873 18 2.76991C17.9997 3.51081 17.4209 4.11125 16.7073 4.11125H7.26855C6.79606 4.9623 5.88856 5.53846 4.84615 5.53846C3.80375 5.53846 2.89624 4.9623 2.42375 4.11125H1.29267C0.579133 4.11125 0.000302274 3.51081 0 2.76991C0 2.02873 0.578946 1.42721 1.29267 1.42721H2.42375C2.89624 0.576167 3.80375 0 4.84615 0Z" fill="white"/>
+									</svg>
+
+								</button>
+								<div class="catalog__sort-bar">
+									<button type="button" class="btn catalog__sort-button -fw-500" data-bs-toggle="modal"
+											data-bs-target="#catalogSortModal" aria-haspopup="dialog">
+										<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path d="M7.5641 11.9615C8.24384 11.9615 8.79487 12.5298 8.79487 13.2308C8.79487 13.9317 8.24384 14.5 7.5641 14.5H2.23077C1.55103 14.5 1 13.9317 1 13.2308C1 12.5298 1.55103 11.9615 2.23077 11.9615H7.5641Z" fill="#141B23"/>
+											<path d="M11.6667 7.73077C12.3464 7.73077 12.8974 8.29902 12.8974 9C12.8974 9.70098 12.3464 10.2692 11.6667 10.2692H2.23077C1.55103 10.2692 1 9.70098 1 9C1 8.29902 1.55103 7.73077 2.23077 7.73077H11.6667Z" fill="#141B23"/>
+											<path d="M15.851 3.5C16.4854 3.5 17 4.0307 17 4.68495C16.9998 5.33904 16.4853 5.86907 15.851 5.86907H2.14904C1.51473 5.86907 1.00017 5.33904 1 4.68495C1 4.0307 1.51462 3.5 2.14904 3.5H15.851Z" fill="#141B23"/>
+										</svg>
+
+										Сортировать
+									</button>
+								</div>
+							</div>
+
 							<!-- toolbar -->
-							<div class="catalog__toolbar catalog-toolbar mb-30">
+							<div class="catalog__toolbar catalog-toolbar d-none d-lg-block mb-30">
 								<div class="row catalog-toolbar-row">
-									<div class="col-6 col-xl-auto">
+									<div class="col-6 col-lg-auto">
 										<select class="form-select -fw-500" form="catalog-filter"
 														name="sort" aria-label="Сортировка">
 											<option value="popular">Популярные</option>
@@ -1067,7 +1662,7 @@
 										</select>
 									</div>
 
-									<div class="col-6 col-xl-auto">
+									<div class="col-6 col-lg-auto">
 										<select class="form-select black -fw-500" form="catalog-filter"
 														name="page_size" aria-label="Товаров на странице">
 											<option value="36"><span class="gray">Показать по:</span> 36</option>
@@ -1075,7 +1670,7 @@
 										</select>
 									</div>
 
-									<div class="col-6 col-xl-auto">
+									<div class="col-6 col-lg-auto">
 										<select class="form-select -fw-500" form="catalog-filter"
 														name="manufacturer" aria-label="Бренд">
 											<option value="">Бренд</option>
@@ -1083,7 +1678,7 @@
 										</select>
 									</div>
 
-									<div class="col-6 col-xl-auto">
+									<div class="col-6 col-lg-auto">
 										<div class="catalog-toolbar__search">
 											<input type="search" class="form-control" form="catalog-filter"
 														name="q" placeholder="Поиск товара" aria-label="Поиск товара">
@@ -1091,7 +1686,7 @@
 										</div>
 									</div>
 
-									<div class="col-12 col-xl-auto">
+									<div class="col-12 col-lg-auto">
 										<div class="catalog-toolbar__views d-flex"
 												role="group" aria-label="Вид каталога">
 											<button type="button" class="catalog-toolbar__view" data-set-view="grid" aria-pressed="true" aria-controls="catalog-products" aria-label="Сетка">
@@ -1171,14 +1766,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1247,14 +1853,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1323,14 +1940,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1399,14 +2027,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1475,14 +2114,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1551,14 +2201,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1627,14 +2288,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1703,14 +2375,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1779,14 +2462,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1855,14 +2549,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -1931,14 +2636,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -2007,14 +2723,25 @@
 												</div>
 											</dl>
 
-											<label class="product-item__quantity -fw-500">
-												<span class="gray">Количество</span>
-												<span class="product-item__quantity-field">
-													<input type="number" class="form-control form-control-sm"
-																name="quantity" min="1" step="1" value="100">
-													<span>м</span>
-												</span>
-											</label>
+											<div class="product-item__quantity -fw-500">
+	<span class="gray">Количество</span>
+
+	<span class="product-item__quantity-field">
+		<span class="quantity quantity--compact" data-quantity>
+			<button type="button" class="quantity__button"
+					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+
+			<input type="number" class="quantity__input"
+					name="quantity" min="1" step="1" value="100"
+					inputmode="numeric" aria-label="Количество, м">
+
+			<button type="button" class="quantity__button"
+					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+		</span>
+
+		<span aria-hidden="true">м</span>
+	</span>
+</div>
 										</div>
 
 										<div class="product-item__purchase">
@@ -2097,10 +2824,10 @@
 					</a>
 				</div>
 
-				<div class="row gy-4 gx-xl-4 ">
-					<div class="col-12 col-xl-9 d-flex flex-column">
+				<div class="row gy-4 gx-xl-4 footer-row">
+					<div class="col-12 col-md-6 col-xl-9 d-flex flex-column col-menu">
 					
-						<nav class="footer__menus mb-4" aria-label="Навигация в подвале">
+						<nav class="footer__menus mb-4">
 							<div class="row g-4">
 								<div class="col-12 col-sm-6 col-lg-4">
 									<h2 class="footer__heading white -fs-18 -fs-700">Компания</h2>
@@ -2164,8 +2891,8 @@
 						</div>
 					</div>
 
-					<div class="col-12 col-xl-3">
-						<section class="footer__app" aria-labelledby="footer-app-title">
+					<div class="col-12 col-md-6 col-lg-5 col-xl-3 col-app">
+						<div class="footer__app" aria-labelledby="footer-app-title">
 							<h2 class="footer__heading white -fs-18 -fw-600" id="footer-app-title">Мобильное приложение</h2>
 
 							<div class="footer__qr-row">
@@ -2188,7 +2915,10 @@
 									<img src="i/appgallery.svg" alt="">
 								</a>
 							</div>
-						</section>
+						</div>
+						<div class="footer__chat">
+							<button class="btn btn-chat w-100">Чат с менеджером</button>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -2201,6 +2931,39 @@
 		</div>
 		<button class="btn cookie__btn btn-secondary">Я согласен</button>
 	</div>-->
+
+		<div class="modal fade catalog-modal catalog-modal--filter" id="catalogFilterModal" tabindex="-1"
+			aria-labelledby="catalogFilterModalTitle" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2 class="modal-title subtitle -fs-22 -fw-700" id="catalogFilterModalTitle">Фильтр</h2>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+				</div>
+				<div class="modal-body" data-catalog-modal-body></div>
+				<div class="modal-footer">
+					<button type="submit" class="btn btn-third catalog-modal__apply" form="catalog-filter">Показать товары</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade catalog-modal catalog-modal--sort" id="catalogSortModal" tabindex="-1"
+			aria-labelledby="catalogSortModalTitle" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2 class="modal-title subtitle -fs-22 -fw-700" id="catalogSortModalTitle">Сортировка</h2>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+				</div>
+				<div class="modal-body" data-catalog-modal-body></div>
+				<div class="modal-footer">
+					<button type="submit" class="btn btn-third catalog-modal__apply" form="catalog-filter">Применить</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<div class="modal fade callback-modal" id="callback" tabindex="-1" aria-labelledby="callbackTitle"
 			aria-hidden="true">
 		<div class="modal-dialog modal-dialog-centered">

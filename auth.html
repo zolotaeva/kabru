@@ -19,19 +19,6 @@
 </head>
 
 <body>
-	<!--<div class="loader"></div>
-	<div id="preloader">
-    <div class="loader-wrapper">
-        <div class="loader-logo">
-            <svg viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="55" stroke="#FA351D" stroke-width="6" fill="none" class="circle-anim"/>
-                <circle cx="60" cy="60" r="30" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.8"/>
-                <circle cx="60" cy="60" r="10" fill="#FA351D"/>
-            </svg>
-        </div>
-        <div class="loader-text">Загрузка…</div>
-    </div>
-	</div>-->
 	<header class="header">
 		<div class="header__top">
 			<div class="container">
@@ -88,6 +75,9 @@
 					<div class="header__col-btn col-btn col-auto">
 						<button class="btn btn-secondary -fs-14" data-bs-toggle="modal" data-bs-target="#callback">Заказать звонок</button>
 					</div>
+					<div class="header__col-burger col-burger col-auto">
+						<button class="btn btn-burger js-toggle-menu" > </button>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -97,7 +87,11 @@
 					<div class="header__col-catalog col-auto">
 						<div class="header-catalog">
 							<button class="btn js-open-header-catalog header-catalog__btn btn-reset">
-								<span class="header-catalog__lines"></span>
+								<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M9.25 14.5C10.0784 14.5 10.75 15.1716 10.75 16C10.75 16.8284 10.0784 17.5 9.25 17.5H2.75C1.92157 17.5 1.25 16.8284 1.25 16C1.25 15.1716 1.92157 14.5 2.75 14.5H9.25Z" fill="white"/>
+										<path d="M14.25 9.5C15.0784 9.5 15.75 10.1716 15.75 11C15.75 11.8284 15.0784 12.5 14.25 12.5H2.75C1.92157 12.5 1.25 11.8284 1.25 11C1.25 10.1716 1.92157 9.5 2.75 9.5H14.25Z" fill="white"/>
+										<path d="M19.3496 4.5C20.1228 4.5 20.75 5.12719 20.75 5.90039C20.7498 6.67341 20.1227 7.2998 19.3496 7.2998H2.65039C1.87732 7.2998 1.25021 6.67341 1.25 5.90039C1.25 5.12719 1.87719 4.5 2.65039 4.5H19.3496Z" fill="white"/>
+									</svg>
 								Каталог
 							</button>
 							<div class="catalog-menu js-catalog-menu">
@@ -281,7 +275,12 @@
 							</div>
 							<div class="mobil-drop" id="mobil-menu">
 								<button class="btn header-catalog__btn js-open-mobil-catalog">
-									<span class="header-catalog__lines"></span>
+									<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M9.25 14.5C10.0784 14.5 10.75 15.1716 10.75 16C10.75 16.8284 10.0784 17.5 9.25 17.5H2.75C1.92157 17.5 1.25 16.8284 1.25 16C1.25 15.1716 1.92157 14.5 2.75 14.5H9.25Z" fill="white"/>
+										<path d="M14.25 9.5C15.0784 9.5 15.75 10.1716 15.75 11C15.75 11.8284 15.0784 12.5 14.25 12.5H2.75C1.92157 12.5 1.25 11.8284 1.25 11C1.25 10.1716 1.92157 9.5 2.75 9.5H14.25Z" fill="white"/>
+										<path d="M19.3496 4.5C20.1228 4.5 20.75 5.12719 20.75 5.90039C20.7498 6.67341 20.1227 7.2998 19.3496 7.2998H2.65039C1.87732 7.2998 1.25021 6.67341 1.25 5.90039C1.25 5.12719 1.87719 4.5 2.65039 4.5H19.3496Z" fill="white"/>
+									</svg>
+
 									Каталог
 								</button>
 								<div class="catalog-drop">
@@ -429,7 +428,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="header__col-search col-6">
+					<div class="header__col-search col-auto">
 						<form class="header__search">
 							<input placeholder="Поиск по каталогу" autocomplete="off" class="header__search-input"
 								type="search" name="search" id="search">
@@ -444,24 +443,11 @@
 							<a href="#" class="btn black header__lk">Войти</a>
 						</div>
 					</div>
-					
-					
-
-					<!--<div class="header__col-navbar col-auto col-md-5 col-xl-auto">
-							<nav class="header__nav navbar navbar-expand-md">
-								<button class="header__burger btn btn-burger js-toggle-menu">
-									<span></span>
-								</button>
-								
-							</nav>
-						</div>-->
-
 				</div>
 			</div>
 		</div>
 		</div>
 	</header>
-
 	<main class="main">
 		<div class="breadcrumbs">
 			<div class="container">
@@ -639,10 +625,10 @@
 					</a>
 				</div>
 
-				<div class="row gy-4 gx-xl-4 ">
-					<div class="col-12 col-xl-9 d-flex flex-column">
+				<div class="row gy-4 gx-xl-4 footer-row">
+					<div class="col-12 col-md-6 col-xl-9 d-flex flex-column col-menu">
 					
-						<nav class="footer__menus mb-4" aria-label="Навигация в подвале">
+						<nav class="footer__menus mb-4">
 							<div class="row g-4">
 								<div class="col-12 col-sm-6 col-lg-4">
 									<h2 class="footer__heading white -fs-18 -fs-700">Компания</h2>
@@ -706,8 +692,8 @@
 						</div>
 					</div>
 
-					<div class="col-12 col-xl-3">
-						<section class="footer__app" aria-labelledby="footer-app-title">
+					<div class="col-12 col-md-6 col-lg-5 col-xl-3 col-app">
+						<div class="footer__app" aria-labelledby="footer-app-title">
 							<h2 class="footer__heading white -fs-18 -fw-600" id="footer-app-title">Мобильное приложение</h2>
 
 							<div class="footer__qr-row">
@@ -730,7 +716,10 @@
 									<img src="i/appgallery.svg" alt="">
 								</a>
 							</div>
-						</section>
+						</div>
+						<div class="footer__chat">
+							<button class="btn btn-chat w-100">Чат с менеджером</button>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -743,6 +732,7 @@
 		</div>
 		<button class="btn cookie__btn btn-secondary">Я согласен</button>
 	</div>-->
+
 	<div class="modal fade callback-modal" id="callback" tabindex="-1" aria-labelledby="callbackTitle"
 			aria-hidden="true">
 		<div class="modal-dialog modal-dialog-centered">
