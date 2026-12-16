@@ -428,7 +428,80 @@ document.addEventListener("DOMContentLoaded", (event) => {
 	// --- catalog tags & categoty mobile --- end
 
 
+	// Реквизиты — мобильный список предприятий
+	document.querySelectorAll('[data-requisites-companies]').forEach((companies) => {
+		const picker = companies.querySelector('.requisites__picker');
+		const toggle = picker.querySelector('.requisites__picker-toggle');
+		const logo = toggle.querySelector('img');
+		const tabs = companies.querySelector('.requisites__tabs');
+		const mobile = window.matchMedia('(max-width: 575.98px)');
 
+		if (!window.bootstrap?.Tab) return;
+
+		function updateCompany(tab) {
+			const image = tab?.querySelector('img');
+			if (!image) return;
+
+			logo.src = image.src;
+			toggle.setAttribute('aria-label', 'Выберите предприятие: ' + image.alt);
+		}
+
+		function setOpen(open) {
+			toggle.setAttribute('aria-expanded', String(open));
+			companies.classList.toggle('is-open', open);
+		}
+
+		function isOpen() {
+			return mobile.matches && companies.classList.contains('is-open');
+		}
+
+		function updateViewport() {
+			if (mobile.matches && tabs.contains(document.activeElement)) {
+				toggle.focus();
+			}
+
+			setOpen(false);
+			tabs.setAttribute('aria-orientation', mobile.matches ? 'vertical' : 'horizontal');
+		}
+
+		updateCompany(tabs.querySelector('.requisites__tab.active'));
+		picker.hidden = false;
+		companies.classList.add('is-ready');
+		updateViewport();
+
+		mobile.addEventListener('change', updateViewport);
+
+		toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+		tabs.addEventListener('shown.bs.tab', (event) => {
+			updateCompany(event.target);
+		});
+
+		tabs.addEventListener('click', (event) => {
+			if (!isOpen() || !event.target.closest('.requisites__tab')) return;
+
+			toggle.focus();
+			setOpen(false);
+		});
+
+		companies.addEventListener('keydown', (event) => {
+			if (event.key !== 'Escape' || !isOpen()) return;
+
+			event.preventDefault();
+			toggle.focus();
+			setOpen(false);
+		});
+
+		document.addEventListener('click', (event) => {
+			if (isOpen() && !companies.contains(event.target)) setOpen(false);
+		});
+
+		companies.addEventListener('focusout', (event) => {
+			if (isOpen() && event.relatedTarget && !companies.contains(event.relatedTarget)) {
+				setOpen(false);
+			}
+		});
+	});
 
 
 });
@@ -510,9 +583,30 @@ const similarSwiper = new Swiper(".similar-slider", {
 	slidesPerView: 5,
 	spaceBetween: 10,
 	navigation: {
-			prevEl: document.querySelector('.similar .swiper-button-prev'),
-			nextEl: document.querySelector('.similar .swiper-button-next'),
+			prevEl: document.querySelector('.similar__nav .swiper-button-prev'),
+			nextEl: document.querySelector('.similar__nav .swiper-button-next'),
 	},
+	
+		pagination: {
+			el: ".similar .swiper-pagination",
+		},
+		breakpoints: {
+			320: {
+				slidesPerView: 1,
+			},
+			450: {
+				slidesPerView: 2,
+			},
+			768: {
+				slidesPerView: 3,
+			},
+			990: {
+				slidesPerView: 4,
+			},
+			1199: {
+				slidesPerView: 5,
+			},
+		}
 });
 
 

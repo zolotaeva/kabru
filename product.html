@@ -450,13 +450,13 @@
 	</header>
 
 	<main class="main">
-		<div class="breadcrumbs">
+		<div class="breadcrumbs product-breadcrumbs">
 			<div class="container">
 				<nav aria-label="breadcrumb">
 					<ol class="breadcrumb">
 						<li class="breadcrumb-item"><a href="#">Главная</a></li>
 						<li class="breadcrumb-item"><a href="#">Каталог</a></li>
-						<li class="breadcrumb-item"><a href="#">Кабели для погружных нефтяных электронасосов</a></li>
+						<li class="breadcrumb-item product-breadcrumbs__category"><a href="#">Кабели для погружных нефтяных электронасосов</a></li>
 						<li class="breadcrumb-item active" aria-current="page">ППГнг(А)-HF 3х1,5ок(N,PE)-06</li>
 					</ol>
 				</nav>
@@ -465,7 +465,7 @@
 		<div class="page product-card">
 			<div class="container">
 				<div class="product-card__top">
-					<h1 class="product-card__title h1">ППГнг(А)-HF 3х1,5ок(N,PE)-06</h1>
+					<h1 class="product-card__title -fs-22 -fs-26-xl">ППГнг(А)-HF 3х1,5ок(N,PE)-06</h1>
 					<div class="product-card__layout">
 						<div class="product-card__gallery">
 							<div class="product-slider">
@@ -508,42 +508,42 @@
 							</div>
 						</div>
 						<div class="product-card__summary">
-							<div class="product-props pt-20">
+							<div class="product-props -fs-14">
 				
 								<dl class="product-props__list">
 									<div class="product-props__item">
-										<dt class="product-props__name -fs-500">Код товара</dt>
+										<dt class="product-props__name -fw-500">Код товара</dt>
 										<dd class="product-props__value -fw-700">10654554</dd>
 									</div>
 									<div class="product-props__item">
-										<dt class="product-props__name -fs-500">Бренд</dt>
+										<dt class="product-props__name -fw-500">Бренд</dt>
 										<dd class="product-props__value -fw-700">Севкабель</dd>
 									</div>
 									<div class="product-props__item">
-										<dt class="product-props__name -fs-500">Нормативный документ</dt>
+										<dt class="product-props__name -fw-500">Нормативный документ</dt>
 										<dd class="product-props__value -fw-700">ГОСТ 31996-2012</dd>
 									</div>
 									<div class="product-props__item">
-										<dt class="product-props__name -fs-500">Номинальное сечение приоводника</dt>
-										<dd class="product-props__value -fw-700">2,5 мм2</dd>
+										<dt class="product-props__name -fw-500">Номинальное сечение проводника</dt>
+										<dd class="product-props__value -fw-700">2,5 мм²</dd>
 									</div>
 									<div class="product-props__item">
-										<dt class="product-props__name -fs-500">Изоляция жилы</dt>
+										<dt class="product-props__name -fw-500">Изоляция жилы</dt>
 										<dd class="product-props__value -fw-700">Поливинилхлорид (PVC)</dd>
 									</div>
 									<div class="product-props__item">
-										<dt class="product-props__name -fs-500">Номинальное напряжение</dt>
+										<dt class="product-props__name -fw-500">Номинальное напряжение</dt>
 										<dd class="product-props__value -fw-700">0,66 кВ</dd>
 									</div>
 									<div class="product-props__item">
-										<dt class="product-props__name -fs-500">Гарантия</dt>
+										<dt class="product-props__name -fw-500">Гарантия</dt>
 										<dd class="product-props__value -fw-700">5 лет</dd>
 									</div>
 									
 								</dl>
 								<nav class="product-props__links">
-									<a href="#product-specs" class="btn product-props__link blue -fw-500"> Все характеристики </a>
-									<a href="#product-description" class="btn product-props__link blue -fw-500"> Перейти к описанию </a>
+									<a href="#product-specs" class="btn product-props__link blue"> Все характеристики </a>
+									<a href="#product-description" class="btn product-props__link blue"> Перейти к описанию </a>
 								</nav>
 							</div>
 						</div>
@@ -558,8 +558,8 @@
 								</div>
 
 								<form class="product-controls__form mb-15" data-product-form>
-									<div class="quantity mb-15">
-										<button type="button" class="btn quantity__button" data-quantity-step="up">
+									<div class="quantity mb-15" data-quantity>
+										<button type="button" class="btn quantity__button" data-quantity-step="1" aria-label="Увеличить количество">
 											<span>
 												<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M7 0C7.55228 1.60557e-07 8 0.447715 8 1V6H13C13.5523 6 14 6.44772 14 7C14 7.55228 13.5523 8 13 8H8V13C8 13.5523 7.55228 14 7 14C6.44772 14 6 13.5523 6 13V8H1C0.447715 8 0 7.55228 0 7C0 6.44772 0.447715 6 1 6H6V1C6 0.447715 6.44772 2.41411e-08 7 0Z" fill="#868686"/>
@@ -567,9 +567,9 @@
 											</span>
 										</button>
 
-										<input class="quantity__input -fs-18 -fw-700" type="number" value="1" min="1" step="1" required>
+										<input class="quantity__input -fs-18 -fw-700" type="number" name="quantity" value="1" min="1" step="1" inputmode="numeric" aria-label="Количество, м" required>
 
-										<button type="button" class="btn quantity__button" data-quantity-step="down">
+										<button type="button" class="btn quantity__button" data-quantity-step="-1" aria-label="Уменьшить количество">
 											<span>
 												<svg width="14" height="2" viewBox="0 0 14 2" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M13 0C13.5523 0 14 0.447715 14 1C14 1.55228 13.5523 2 13 2H1C0.447715 2 0 1.55228 0 1C0 0.447715 0.447715 0 1 0H13Z" fill="#868686"/>
@@ -606,12 +606,12 @@
 
 				</div>
 				<div class="product-tabs mt-30">
-					<div class="nav nav-tabs product-tabs__nav" role="tablist">
-          	<button class="nav-link product-tabs__button -fs-16 -fw-500 active" type="button" role="tab" id="product-specs-tab" data-bs-toggle="tab" data-bs-target="#product-specs" aria-controls="product-specs" aria-selected="true">Технические характеристики </button>
+					<div class="nav nav-tabs product-tabs__nav" role="tablist" aria-label="Информация о товаре">
+          	<button class="nav-link product-tabs__button active" type="button" role="tab" id="product-specs-tab" data-bs-toggle="tab" data-bs-target="#product-specs" aria-controls="product-specs" aria-selected="true">Технические характеристики </button>
 
-          	<button class="nav-link product-tabs__button -fs-16 -fw-500" type="button" role="tab" id="product-description-tab" data-bs-toggle="tab" data-bs-target="#product-description" aria-controls="product-description" aria-selected="false" tabindex="-1">Описание</button>
+          	<button class="nav-link product-tabs__button" type="button" role="tab" id="product-description-tab" data-bs-toggle="tab" data-bs-target="#product-description" aria-controls="product-description" aria-selected="false" tabindex="-1">Описание</button>
 
-          	<button class="nav-link product-tabs__button -fs-16 -fw-500" type="button" role="tab" id="product-construction-tab" data-bs-toggle="tab" data-bs-target="#product-construction" aria-controls="product-construction" aria-selected="false" tabindex="-1"> Конструкция </button>
+          	<button class="nav-link product-tabs__button" type="button" role="tab" id="product-construction-tab" data-bs-toggle="tab" data-bs-target="#product-construction" aria-controls="product-construction" aria-selected="false" tabindex="-1"> Конструкция </button>
         </div>
 
 
@@ -684,9 +684,8 @@
 				<h2 class="h2 similar__title pb-30">Похожие товары</h2>
 				
 
-				<div class="similar__wrap swiper-nav-center">
-					<button type="button" class="swiper-button-prev" aria-label="Предыдущий слайд"></button>
-					<div class="similar-slider swiper">
+				<div class="similar__wrap">
+					<div class="similar-slider swiper ">
 						<div class="swiper-wrapper">
 							<div class="swiper-slide">
 								<div class="product-item product-item--offer h-100">
@@ -736,14 +735,17 @@
 											</div>
 										</dl>
 
-										<label class="product-item__quantity -fw-500">
+										<div class="product-item__quantity -fw-500">
 											<span class="gray">Количество</span>
 											<span class="product-item__quantity-field">
-												<input type="number" class="form-control form-control-sm"
-															name="quantity" min="1" step="1" value="100">
+												<span class="quantity quantity--compact" data-quantity>
+													<button type="button" class="quantity__button" data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+													<input type="number" class="quantity__input" name="quantity" min="1" step="1" value="100" inputmode="numeric" aria-label="Количество, м">
+													<button type="button" class="quantity__button" data-quantity-step="1" aria-label="Увеличить количество">+</button>
+												</span>
 												<span>м</span>
 											</span>
-										</label>
+										</div>
 									</div>
 
 									<div class="product-item__purchase">
@@ -812,14 +814,17 @@
 											</div>
 										</dl>
 
-										<label class="product-item__quantity -fw-500">
+										<div class="product-item__quantity -fw-500">
 											<span class="gray">Количество</span>
 											<span class="product-item__quantity-field">
-												<input type="number" class="form-control form-control-sm"
-															name="quantity" min="1" step="1" value="100">
+												<span class="quantity quantity--compact" data-quantity>
+													<button type="button" class="quantity__button" data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+													<input type="number" class="quantity__input" name="quantity" min="1" step="1" value="100" inputmode="numeric" aria-label="Количество, м">
+													<button type="button" class="quantity__button" data-quantity-step="1" aria-label="Увеличить количество">+</button>
+												</span>
 												<span>м</span>
 											</span>
-										</label>
+										</div>
 									</div>
 
 									<div class="product-item__purchase">
@@ -888,14 +893,17 @@
 											</div>
 										</dl>
 
-										<label class="product-item__quantity -fw-500">
+										<div class="product-item__quantity -fw-500">
 											<span class="gray">Количество</span>
 											<span class="product-item__quantity-field">
-												<input type="number" class="form-control form-control-sm"
-															name="quantity" min="1" step="1" value="100">
+												<span class="quantity quantity--compact" data-quantity>
+													<button type="button" class="quantity__button" data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+													<input type="number" class="quantity__input" name="quantity" min="1" step="1" value="100" inputmode="numeric" aria-label="Количество, м">
+													<button type="button" class="quantity__button" data-quantity-step="1" aria-label="Увеличить количество">+</button>
+												</span>
 												<span>м</span>
 											</span>
-										</label>
+										</div>
 									</div>
 
 									<div class="product-item__purchase">
@@ -964,14 +972,17 @@
 											</div>
 										</dl>
 
-										<label class="product-item__quantity -fw-500">
+										<div class="product-item__quantity -fw-500">
 											<span class="gray">Количество</span>
 											<span class="product-item__quantity-field">
-												<input type="number" class="form-control form-control-sm"
-															name="quantity" min="1" step="1" value="100">
+												<span class="quantity quantity--compact" data-quantity>
+													<button type="button" class="quantity__button" data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+													<input type="number" class="quantity__input" name="quantity" min="1" step="1" value="100" inputmode="numeric" aria-label="Количество, м">
+													<button type="button" class="quantity__button" data-quantity-step="1" aria-label="Увеличить количество">+</button>
+												</span>
 												<span>м</span>
 											</span>
-										</label>
+										</div>
 									</div>
 
 									<div class="product-item__purchase">
@@ -1040,14 +1051,17 @@
 											</div>
 										</dl>
 
-										<label class="product-item__quantity -fw-500">
+										<div class="product-item__quantity -fw-500">
 											<span class="gray">Количество</span>
 											<span class="product-item__quantity-field">
-												<input type="number" class="form-control form-control-sm"
-															name="quantity" min="1" step="1" value="100">
+												<span class="quantity quantity--compact" data-quantity>
+													<button type="button" class="quantity__button" data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+													<input type="number" class="quantity__input" name="quantity" min="1" step="1" value="100" inputmode="numeric" aria-label="Количество, м">
+													<button type="button" class="quantity__button" data-quantity-step="1" aria-label="Увеличить количество">+</button>
+												</span>
 												<span>м</span>
 											</span>
-										</label>
+										</div>
 									</div>
 
 									<div class="product-item__purchase">
@@ -1070,7 +1084,10 @@
 							</div>
 						</div>
 					</div>
-					<button type="button" class="swiper-button-next" aria-label="Следующий слайд"></button>
+					<div class="swiper-nav-center similar__nav" role="group" aria-label="Навигация по похожим товарам">
+						<div class="swiper-button-prev"></div>
+						<div class="swiper-button-next"></div>
+					</div>
 				</div>
 			</div>
 		</div>

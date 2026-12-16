@@ -450,12 +450,12 @@
 	</header>
 
 	<main class="main">
-		<div class="breadcrumbs">
+		<div class="breadcrumbs order-breadcrumbs">
 			<div class="container">
 				<nav aria-label="breadcrumb">
 					<ol class="breadcrumb">
 						<li class="breadcrumb-item"><a href="#">Главная</a></li>
-						<li class="breadcrumb-item"><a href="#">Корзина</a></li>
+						<li class="breadcrumb-item order-breadcrumbs__cart"><a href="/cart/">Корзина</a></li>
 						<li class="breadcrumb-item active" aria-current="page">Оформление заказа</li>
 					</ol>
 				</nav>
@@ -466,78 +466,124 @@
 				<h1 class="order__title">Оформление заказа</h1>
 
 				<form class="order__form pb-40" method="post">
-					<div class="table-responsive cart__scroll" role="region"
-						aria-label="Состав заказа" tabindex="0">
-						<table class="table table-bordered align-middle cart__table">
-							<caption class="visually-hidden">Товары в заказе</caption>
-
-							<thead>
-								<tr>
-									<th scope="col">Фото</th>
-									<th scope="col" class="cart__product">Наименование продукции, ТУ</th>
-									<th scope="col">Бренд</th>
-									<th scope="col">Поставщик</th>
-									<th scope="col">Наличие<br>на складе</th>
-									<th scope="col">Ед. изм.</th>
-									<th scope="col">Стоимость,<br>руб. с НДС</th>
-									<th scope="col">Кол-во<br>в заказе</th>
-									<th scope="col">Сумма,<br>руб. с НДС</th>
+					<div class="order__items cart__scroll">
+						<table class="table table-bordered align-middle cart__table -fs-14 -fw-500" role="table" aria-label="Товары в заказе">
+							<thead role="rowgroup">
+								<tr class="cart__row" role="row">
+									<th class="cart__cell--photo" scope="col" role="columnheader">Фото</th>
+									<th class="cart__cell--product cart__product" scope="col" role="columnheader"><span class="cart__label-wide">Наименование продукции, ТУ</span><span class="cart__label-compact">Товар</span></th>
+									<th class="cart__cell--brand" scope="col" role="columnheader">Бренд</th>
+									<th class="cart__cell--supplier" scope="col" role="columnheader">Поставщик</th>
+									<th class="cart__cell--stock" scope="col" role="columnheader"><span class="cart__label-wide">Наличие на складе</span><span class="cart__label-compact">Наличие</span></th>
+									<th class="cart__cell--unit" scope="col" role="columnheader">Ед. изм.</th>
+									<th class="cart__cell--price" scope="col" role="columnheader"><span class="cart__label-wide">Стоимость, руб. с НДС</span><span class="cart__label-compact">Цена, ₽ с НДС</span></th>
+									<th class="cart__cell--amount" scope="col" role="columnheader">Кол-во в заказе</th>
+									<th class="cart__cell--line-total" scope="col" role="columnheader"><span class="cart__label-wide">Сумма, руб. с НДС</span><span class="cart__label-compact">Сумма</span></th>
 								</tr>
 							</thead>
-
-							<tbody>
-								<tr>
-									<td class="cart__photo"><img src="i/product-card.png" alt=""></td>
-									<th scope="row" class="cart__product">Кабель ВВГ 3×1,5</th>
-									<td>Севкабель</td>
-									<td>Севкабель</td>
-									<td>1&nbsp;500</td>
-									<td>м</td>
-									<td class="cart__money -fw-700 -fs-18">50,32</td>
-									<td>500</td>
-									<td class="cart__money -fw-700 -fs-18">25&nbsp;160,00</td>
+							<tbody role="rowgroup">
+								<tr class="cart__row bg-gray" role="row">
+									<td class="cart__cell--photo cart__photo" role="cell"><img src="i/product-card.png" alt=""></td>
+									<th class="cart__cell--product cart__product" scope="row" role="rowheader">
+										<span class="-fw-700 -fw-500-xl">Кабель ВВГ 3×1,5</span>
+										<span class="cart__product-meta -fs-12 -fw-400 dark-gray">
+											<span><span class="cart__mobile-label">Бренд: </span>Севкабель</span>
+											<span><span class="cart__tablet-label"> · пост. </span><span class="cart__mobile-label">Поставщик: </span>Севкабель</span>
+											<span class="cart__mobile-label">В наличии: 1&nbsp;500&nbsp;м</span>
+										</span>
+									</th>
+									<td class="cart__cell--brand" role="cell">Севкабель</td>
+									<td class="cart__cell--supplier" role="cell">Севкабель</td>
+									<td class="cart__cell--stock" role="cell">1&nbsp;500<span class="cart__tablet-label">&nbsp;м</span></td>
+									<td class="cart__cell--unit" role="cell">м</td>
+									<td class="cart__cell--price cart__money -fs-16 -fs-18-xl -fw-700" role="cell">
+										<span>50,32<span class="cart__mobile-label">&nbsp;₽ <span class="-fs-13 -fw-500">/ м</span></span></span>
+									</td>
+									<td class="cart__cell--amount" role="cell">
+										<span class="cart__mobile-label -fs-12 dark-gray">Кол-во в заказе</span>
+										<span>500<span class="cart__mobile-label">&nbsp;м</span></span>
+									</td>
+									<td class="cart__cell--line-total cart__money -fs-16 -fs-18-xl -fw-700" role="cell">
+										<span class="cart__mobile-label -fs-13 -fw-500">Сумма с НДС</span>
+										<span>25&nbsp;160,00<span class="cart__mobile-label">&nbsp;₽</span></span>
+									</td>
 								</tr>
-								<tr>
-									<td class="cart__photo"><img src="i/product-card.png" alt=""></td>
-									<th scope="row" class="cart__product">Кабель ВВГ 3×1,5</th>
-									<td>Инкатех</td>
-									<td>Инкатех</td>
-									<td>150</td>
-									<td>м</td>
-									<td class="cart__money -fw-700 -fs-18">65,50</td>
-									<td>100</td>
-									<td class="cart__money -fw-700 -fs-18">6&nbsp;550,00</td>
+								<tr class="cart__row bg-gray" role="row">
+									<td class="cart__cell--photo cart__photo" role="cell"><img src="i/product-card.png" alt=""></td>
+									<th class="cart__cell--product cart__product" scope="row" role="rowheader">
+										<span class="-fw-700 -fw-500-xl">Кабель ВВГ 3×1,5</span>
+										<span class="cart__product-meta -fs-12 -fw-400 dark-gray">
+											<span><span class="cart__mobile-label">Бренд: </span>Инкатех</span>
+											<span><span class="cart__tablet-label"> · пост. </span><span class="cart__mobile-label">Поставщик: </span>Инкатех</span>
+											<span class="cart__mobile-label">В наличии: 150&nbsp;м</span>
+										</span>
+									</th>
+									<td class="cart__cell--brand" role="cell">Инкатех</td>
+									<td class="cart__cell--supplier" role="cell">Инкатех</td>
+									<td class="cart__cell--stock" role="cell">150<span class="cart__tablet-label">&nbsp;м</span></td>
+									<td class="cart__cell--unit" role="cell">м</td>
+									<td class="cart__cell--price cart__money -fs-16 -fs-18-xl -fw-700" role="cell">
+										<span>65,50<span class="cart__mobile-label">&nbsp;₽ <span class="-fs-13 -fw-500">/ м</span></span></span>
+									</td>
+									<td class="cart__cell--amount" role="cell">
+										<span class="cart__mobile-label -fs-12 dark-gray">Кол-во в заказе</span>
+										<span>100<span class="cart__mobile-label">&nbsp;м</span></span>
+									</td>
+									<td class="cart__cell--line-total cart__money -fs-16 -fs-18-xl -fw-700" role="cell">
+										<span class="cart__mobile-label -fs-13 -fw-500">Сумма с НДС</span>
+										<span>6&nbsp;550,00<span class="cart__mobile-label">&nbsp;₽</span></span>
+									</td>
 								</tr>
-								<tr>
-									<td class="cart__photo"><img src="i/product-card.png" alt=""></td>
-									<th scope="row" class="cart__product">Кабель ВВГ 3×1,5</th>
-									<td>ХКА</td>
-									<td>ЭТМ</td>
-									<td>55</td>
-									<td>м</td>
-									<td class="cart__money -fw-700 -fs-18">33,33</td>
-									<td>55</td>
-									<td class="cart__money -fw-700 -fs-18">1&nbsp;833,15</td>
+								<tr class="cart__row bg-gray" role="row">
+									<td class="cart__cell--photo cart__photo" role="cell"><img src="i/product-card.png" alt=""></td>
+									<th class="cart__cell--product cart__product" scope="row" role="rowheader">
+										<span class="-fw-700 -fw-500-xl">Кабель ВВГ 3×1,5</span>
+										<span class="cart__product-meta -fs-12 -fw-400 dark-gray">
+											<span><span class="cart__mobile-label">Бренд: </span>ХКА</span>
+											<span><span class="cart__tablet-label"> · пост. </span><span class="cart__mobile-label">Поставщик: </span>ЭТМ</span>
+											<span class="cart__mobile-label">В наличии: 55&nbsp;м</span>
+										</span>
+									</th>
+									<td class="cart__cell--brand" role="cell">ХКА</td>
+									<td class="cart__cell--supplier" role="cell">ЭТМ</td>
+									<td class="cart__cell--stock" role="cell">55<span class="cart__tablet-label">&nbsp;м</span></td>
+									<td class="cart__cell--unit" role="cell">м</td>
+									<td class="cart__cell--price cart__money -fs-16 -fs-18-xl -fw-700" role="cell">
+										<span>33,33<span class="cart__mobile-label">&nbsp;₽ <span class="-fs-13 -fw-500">/ м</span></span></span>
+									</td>
+									<td class="cart__cell--amount" role="cell">
+										<span class="cart__mobile-label -fs-12 dark-gray">Кол-во в заказе</span>
+										<span>55<span class="cart__mobile-label">&nbsp;м</span></span>
+									</td>
+									<td class="cart__cell--line-total cart__money -fs-16 -fs-18-xl -fw-700" role="cell">
+										<span class="cart__mobile-label -fs-13 -fw-500">Сумма с НДС</span>
+										<span>1&nbsp;833,15<span class="cart__mobile-label">&nbsp;₽</span></span>
+									</td>
 								</tr>
 							</tbody>
-
-							<tfoot>
-								<tr>
-									<th scope="row" colspan="7" class="cart__total-label -fs-24 -fw-700">Итого</th>
-									<td class="-fs-18">655</td>
-									<td class="cart__money -fw-700 -fs-18">33&nbsp;543,15</td>
-								</tr>
-							</tfoot>
 						</table>
 					</div>
 
-					<fieldset class="order-delivery" data-order-delivery aria-describedby="order-delivery-note">
+					<div class="order__summary" aria-label="Итого по заказу" role="group">
+						<div class="order__summary-label -fs-14 -fs-24-xl -fw-500 -fw-700-xl dark-gray-below-xl">
+							Итого<span class="cart__summary-detail"> · 3 позиции · </span>
+						</div>
+						<div class="order__summary-quantity -fs-14 -fs-18-xl -fw-500 dark-gray-below-xl">
+							655<span class="cart__summary-detail">&nbsp;м</span>
+						</div>
+						<div class="order__summary-total bg-light-gray -fs-24 -fs-18-xl">
+							<strong>33&nbsp;543,15<span class="cart__summary-detail">&nbsp;₽</span></strong>
+							<span class="cart__summary-detail -fs-14 -fw-400 dark-gray">с НДС</span>
+						</div>
+					</div>
+
+					<fieldset class="order-delivery bg-light-gray" data-order-delivery aria-describedby="order-delivery-note">
 						<legend class="visually-hidden">Параметры доставки</legend>
 
 						<div class="order-delivery__layout">
 							<div class="order-delivery__options">
 								<div class="order-delivery__row">
-									<label class="order-delivery__option -fw-500">
+									<label class="order-delivery__option -fs-14 -fw-500">
 										<input class="form-check-input order-delivery__check"
 												type="checkbox" name="delivery_requested" value="Y"
 												data-delivery-toggle>
@@ -551,14 +597,14 @@
 											data-delivery-city>
 								</div>
 
-								<label class="order-delivery__option -fw-500">
+								<label class="order-delivery__option -fs-14 -fw-500">
 									<input class="form-check-input order-delivery__check"
 											type="checkbox" name="single_lot" value="Y">
 									<span>Поставка одним лотом</span>
 								</label>
 							</div>
 
-							<p class="order-delivery__note -fw-500" id="order-delivery-note">
+							<p class="order-delivery__note -fs-14 -fw-500 gray" id="order-delivery-note">
 								Точную стоимость доставки и другие детали заказа уточнит менеджер
 								по указанному вами номеру.
 							</p>
@@ -571,7 +617,8 @@
 								<path d="m4 12 5 5L20 6" stroke="currentColor" stroke-width="3"
 										stroke-linecap="round" stroke-linejoin="round"/>
 							</svg>
-							Подтвердить заказ
+							<span class="d-none d-md-inline">Подтвердить заказ</span>
+							<span class="d-md-none">Оформить заказ</span>
 						</button>
 
 						<a href="/cart/" class="btn btn-outline-success order__back">

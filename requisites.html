@@ -464,48 +464,57 @@
 			<div class="container">
 				<h1 class="requisites__title">Реквизиты</h1>
 
-				<div class="nav requisites__tabs" role="tablist" aria-label="Компании">
-					<button class="requisites__tab" type="button" role="tab" id="requisites-podolsk-tab"
-							data-bs-toggle="tab" data-bs-target="#requisites-podolsk"
-							aria-controls="requisites-podolsk" aria-selected="false" tabindex="-1">
-						<img src="i/brend1.svg" alt="Подольсккабель">
-					</button>
+				<div class="requisites__companies" data-requisites-companies>
+					<div class="requisites__picker d-sm-none" hidden>
+						<span class="requisites__picker-label -fs-14">Выберите предприятие:</span>
+						<button class="requisites__picker-toggle bg-gray" type="button" aria-controls="requisites-companies"
+								aria-expanded="false" aria-label="Выберите предприятие: Микропровод">
+							<img src="i/brend3.svg" alt="">
+						</button>
+					</div>
+					<div class="nav requisites__tabs" id="requisites-companies" role="tablist" aria-label="Компании">
+						<button class="requisites__tab" type="button" role="tab" id="requisites-podolsk-tab"
+								data-bs-toggle="tab" data-bs-target="#requisites-podolsk"
+								aria-controls="requisites-podolsk" aria-selected="false" tabindex="-1">
+							<img src="i/brend1.svg" alt="Подольсккабель">
+						</button>
 
-					<button class="requisites__tab" type="button" role="tab" id="requisites-pskov-tab"
-							data-bs-toggle="tab" data-bs-target="#requisites-pskov"
-							aria-controls="requisites-pskov" aria-selected="false" tabindex="-1">
-						<img src="i/brend2.svg" alt="Псковкабель">
-					</button>
+						<button class="requisites__tab" type="button" role="tab" id="requisites-pskov-tab"
+								data-bs-toggle="tab" data-bs-target="#requisites-pskov"
+								aria-controls="requisites-pskov" aria-selected="false" tabindex="-1">
+							<img src="i/brend2.svg" alt="Псковкабель">
+						</button>
 
-					<button class="requisites__tab active" type="button" role="tab" id="requisites-microprovod-tab"
-							data-bs-toggle="tab" data-bs-target="#requisites-microprovod"
-							aria-controls="requisites-microprovod" aria-selected="true">
-						<img src="i/brend3.svg" alt="Микропровод">
-					</button>
+						<button class="requisites__tab active" type="button" role="tab" id="requisites-microprovod-tab"
+								data-bs-toggle="tab" data-bs-target="#requisites-microprovod"
+								aria-controls="requisites-microprovod" aria-selected="true">
+							<img src="i/brend3.svg" alt="Микропровод">
+						</button>
 
-					<button class="requisites__tab" type="button" role="tab" id="requisites-inkatech-tab"
-							data-bs-toggle="tab" data-bs-target="#requisites-inkatech"
-							aria-controls="requisites-inkatech" aria-selected="false" tabindex="-1">
-						<img src="i/brend4.svg" alt="Инкатех">
-					</button>
+						<button class="requisites__tab" type="button" role="tab" id="requisites-inkatech-tab"
+								data-bs-toggle="tab" data-bs-target="#requisites-inkatech"
+								aria-controls="requisites-inkatech" aria-selected="false" tabindex="-1">
+							<img src="i/brend4.svg" alt="Инкатех">
+						</button>
 
-					<button class="requisites__tab" type="button" role="tab" id="requisites-fosfohim-tab"
-							data-bs-toggle="tab" data-bs-target="#requisites-fosfohim"
-							aria-controls="requisites-fosfohim" aria-selected="false" tabindex="-1">
-						<img src="i/brend5.svg" alt="Фосфохим">
-					</button>
+						<button class="requisites__tab" type="button" role="tab" id="requisites-fosfohim-tab"
+								data-bs-toggle="tab" data-bs-target="#requisites-fosfohim"
+								aria-controls="requisites-fosfohim" aria-selected="false" tabindex="-1">
+							<img src="i/brend5.svg" alt="Фосфохим">
+						</button>
 
-					<button class="requisites__tab" type="button" role="tab" id="requisites-baltkabel-tab"
-							data-bs-toggle="tab" data-bs-target="#requisites-baltkabel"
-							aria-controls="requisites-baltkabel" aria-selected="false" tabindex="-1">
-						<img src="i/brend6.svg" alt="Балткабель">
-					</button>
+						<button class="requisites__tab" type="button" role="tab" id="requisites-baltkabel-tab"
+								data-bs-toggle="tab" data-bs-target="#requisites-baltkabel"
+								aria-controls="requisites-baltkabel" aria-selected="false" tabindex="-1">
+							<img src="i/brend6.svg" alt="Балткабель">
+						</button>
 
-					<button class="requisites__tab" type="button" role="tab" id="requisites-sevkabel-tab"
-							data-bs-toggle="tab" data-bs-target="#requisites-sevkabel"
-							aria-controls="requisites-sevkabel" aria-selected="false" tabindex="-1">
-						<img src="i/brend7.svg" alt="Севкабель">
-					</button>
+						<button class="requisites__tab" type="button" role="tab" id="requisites-sevkabel-tab"
+								data-bs-toggle="tab" data-bs-target="#requisites-sevkabel"
+								aria-controls="requisites-sevkabel" aria-selected="false" tabindex="-1">
+							<img src="i/brend7.svg" alt="Севкабель">
+						</button>
+					</div>
 				</div>
 
 				<div class="tab-content requisites__content mt-20">

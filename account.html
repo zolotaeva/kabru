@@ -73,7 +73,7 @@
 						</div>
 					</div>
 					<div class="header__col-btn col-btn col-auto">
-						<button class="btn btn-secondary -fs-14" data-bs-toggle="modal" data-bs-target="#callback">Заказать звонок</button>
+						<button class="btn btn-secondary " data-bs-toggle="modal" data-bs-target="#callback">Заказать звонок</button>
 					</div>
 					<div class="header__col-burger col-burger col-auto">
 						<button class="btn btn-burger js-toggle-menu" > </button>
@@ -450,7 +450,7 @@
 	</header>
 
 	<main class="main">
-		<div class="breadcrumbs">
+		<div class="breadcrumbs account-breadcrumbs">
 			<div class="container">
 				<nav aria-label="breadcrumb">
 					<ol class="breadcrumb">
@@ -462,18 +462,18 @@
 		</div>
 		<div class="page account">
 			<div class="container">
-				<h1 class="account__title">Здравствуйте, Иван Иванов</h1>
+				<h1 class="account__title -fs-22 -fs-26-xl">Здравствуйте, Иван Иванов</h1>
 
 				<div class="nav nav-tabs account__tabs" role="tablist">
-					<button class="nav-link -fw-500 active" id="account-orders-tab" type="button" role="tab"
+					<button class="nav-link active" id="account-orders-tab" type="button" role="tab"
 							data-bs-toggle="tab" data-bs-target="#account-orders"
 							aria-controls="account-orders" aria-selected="true">Заказы</button>
 
-					<button class="nav-link -fw-500" id="account-favorites-tab" type="button" role="tab"
+					<button class="nav-link" id="account-favorites-tab" type="button" role="tab"
 							data-bs-toggle="tab" data-bs-target="#account-favorites"
 							aria-controls="account-favorites" aria-selected="false">Избранное</button>
 
-					<button class="nav-link -fw-500" id="account-profile-tab" type="button" role="tab"
+					<button class="nav-link" id="account-profile-tab" type="button" role="tab"
 							data-bs-toggle="tab" data-bs-target="#account-profile"
 							aria-controls="account-profile" aria-selected="false">Профиль</button>
 				</div>
@@ -482,10 +482,10 @@
 					<div class="tab-pane active account-orders" id="account-orders" role="tabpanel"
 						aria-labelledby="account-orders-tab">
 
-						<div class="account-orders__sort">
+						<div class="account-orders__sort bg-gray">
 							<div class="visually-hidden">Сортировка заказов</div>
 							<div class="account-orders__sort-row">
-								<span class="account-orders__sort-title" aria-hidden="true">Сортировать по</span>
+								<span class="account-orders__sort-title -fw-700" aria-hidden="true">Сортировать по</span>
 
 								<select class="form-select" aria-label="Сортировка по дате" data-order-sort="date">
 									<option value="">Дата</option>
@@ -493,13 +493,13 @@
 									<option value="asc">Сначала старые</option>
 								</select>
 
-								<select class="form-select" data-order-sort="manufacturer">
+								<select class="form-select" data-order-sort="manufacturer" aria-label="Сортировка по производителю">
 									<option value="">Производитель</option>
 									<option value="manufacturer1">Производитель 1</option>
 									<option value="manufacturer2">Производитель 2</option>
 								</select>
 
-								<select class="form-select" data-order-sort="brand">
+								<select class="form-select" data-order-sort="brand" aria-label="Сортировка по бренду">
 									<option value="">Бренд</option>
 									<option value="Подольсккабель">Подольсккабель</option>
 									<option value="Севкабель">Севкабель</option>
@@ -507,148 +507,328 @@
 							</div>
 						</div>
 
-						<div class="table-responsive account__scroll" role="region" aria-label="Таблица заказов" tabindex="0">
-							<table class="table table-bordered align-middle account__table account-orders__table ">
-								<thead>
-									<tr>
-										<th scope="col">Дата</th>
-										<th scope="col">№ заказа</th>
-										<th scope="col">Статус</th>
-										<th scope="col">Сумма, руб.<br>с НДС</th>
-										<th scope="col">Комментарии</th>
-										<th scope="col">Менеджер (от завода)</th>
-										<th scope="col">Завод</th>
-										<th scope="col" class="text-center">Удалить</th>
+						<div class="account__scroll">
+							<table class="table table-bordered align-middle account__table account-orders__table " role="table" aria-label="Заказы">
+								<thead role="rowgroup">
+									<tr class="account-orders__row" role="row">
+										<th scope="col" role="columnheader" class="-fw-500 account-orders__cell--date">Дата</th>
+										<th scope="col" role="columnheader" class="-fw-500 account-orders__cell--number"><span class="account-orders__wide">№ заказа</span><span class="account-orders__compact">Заказ</span></th>
+										<th scope="col" role="columnheader" class="-fw-500 account-orders__cell--status">Статус</th>
+										<th scope="col" role="columnheader" class="-fw-500 account-orders__cell--price">Сумма, руб.<br>с НДС</th>
+										<th scope="col" role="columnheader" class="-fw-500 account-orders__cell--comment">Комментарии</th>
+										<th scope="col" role="columnheader" class="-fw-500 account-orders__cell--manager"><span class="account-orders__wide">Менеджер (от завода)</span><span class="account-orders__compact">Завод · менеджер</span></th>
+										<th scope="col" role="columnheader" class="-fw-500 account-orders__cell--factory">Завод</th>
+										<th scope="col" role="columnheader" class="-fw-500 account-orders__cell--delete"><span class="account-orders__delete-label">Удалить</span></th>
 									</tr>
 								</thead>
 
-								<tbody>
-									<tr class="account-orders__row--marked" data-date="2024-07-03"
-										data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--new">Новый</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+								<tbody role="rowgroup">
+									<tr class="account-orders__row account-orders__row--marked" data-date="2024-07-03"
+										data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--new">Новый</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
 									</tr>
 
-									<tr class="account-orders__row--marked" data-date="2024-07-03"
-										data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--quoted">Отправлен на рассчёт</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+									<tr class="account-orders__row account-orders__row--marked" data-date="2024-07-03"
+										data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--quoted">Отправлен на расчёт</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
 									</tr>
 
-									<tr data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--in-work">В работе у менеджера</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+									<tr class="account-orders__row" data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--in-work">В работе у менеджера</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
 									</tr>
-									<tr data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--awaiting-decision">Ожидание решения заказчика</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+									<tr class="account-orders__row" data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--awaiting-decision">Ожидание решения заказчика</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
 									</tr>
-									<tr data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--awaiting-payment">Ожидание оплаты</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+									<tr class="account-orders__row" data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--awaiting-payment">Ожидание оплаты</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
 									</tr>
-									<tr data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--production">В изготовлении</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+									<tr class="account-orders__row" data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--production">В изготовлении</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
 									</tr>
-									<tr class="account-orders__row--marked" data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--ready">Готов к отгрузке</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+									<tr class="account-orders__row account-orders__row--marked" data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--ready">Готов к отгрузке</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
 									</tr>
-									<tr data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--completed">Исполнен</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+									<tr class="account-orders__row" data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--completed">Исполнен</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
 									</tr>
-									<tr data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель">
-										<td><span class="datetime" datetime="2024-07-03">03.07.2024</span></td>
-										<th scope="row"><a href="#">№ БПВЛ 024536</a></th>
-										<td><span class="account-orders__status account-orders__status--cancelled">Отменён</span></td>
-										<td class="account__price">25&nbsp;160</td>
-										<td class="-fw-500">Перезвонить по поводу отгрузки 2-го января</td>
-										<td class="-fw-500">Колокольников И.И.</td>
-										<td class="-fw-500">Подольсккабель</td>
-										<td class="text-center">
-											<button class="account-orders__delete" type="button" data-order-delete="24536">
+									<tr class="account-orders__row" data-date="2024-07-03" data-manufacturer="Подольсккабель" data-brand="Подольсккабель" role="row">
+										<td class="account-orders__cell--date" role="cell"><time class="datetime" datetime="2024-07-03">03.07.2024</time></td>
+										<th class="account-orders__cell--number -fw-500" scope="row" role="rowheader">
+											<a href="#">№ БПВЛ 024536</a>
+											<span class="account-orders__compact"><time class="datetime" datetime="2024-07-03">03.07.2024</time></span>
+											<span class="account-orders__tablet-comment account-orders__note gray -fs-12 dark-gray"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+<span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</th>
+										<td class="account-orders__cell--status" role="cell"><span class="account-orders__status account-orders__status--cancelled">Отменён</span></td>
+										<td class="account-orders__cell--price" role="cell">
+											<span class="account-orders__mobile-label -fw-500 dark-gray">Сумма с НДС</span>
+											<span class="account__price -fs-18-below-md -fw-700-below-xl">25&nbsp;160<span class="account-orders__mobile-label">&nbsp;₽</span></span>
+										</td>
+										<td class="account-orders__cell--comment -fw-500" role="cell">
+											<span class="account-orders__note gray"><span class="account-orders__mobile-label"><svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98724 0.144136C7.43006 -0.145211 8.92543 0.00312607 10.2846 0.570695C11.6438 1.13835 12.806 2.09938 13.6234 3.33273C14.4404 4.5656 14.8767 6.01517 14.877 7.4979L14.8688 7.86089C14.7976 9.38775 14.2605 10.8506 13.3401 12.0555L16 15H7.43826C5.96705 15 4.52868 14.5601 3.30541 13.736C2.08217 12.9119 1.12901 11.74 0.566016 10.3696C0.00310178 8.99921 -0.144021 7.49149 0.142954 6.03673C0.429973 4.58186 1.13846 3.24568 2.17877 2.19678C3.21907 1.14788 4.5443 0.433528 5.98724 0.144136ZM9.60473 2.22626C8.57036 1.79427 7.43163 1.68174 6.33354 1.90196C5.2356 2.12224 4.22675 2.66542 3.43516 3.46356C2.64357 4.26169 2.10484 5.27888 1.88637 6.3859C1.66795 7.49307 1.77955 8.64121 2.20801 9.68413C2.63644 10.727 3.36232 11.6182 4.29316 12.2453C5.22408 12.8725 6.31866 13.2072 7.43826 13.2072H11.9759L10.9342 12.0546L11.5163 11.4503C12.5338 10.3922 13.1012 8.97532 13.0989 7.50159V7.49975C13.0989 6.37089 12.7669 5.26726 12.1449 4.32865C11.5229 3.39012 10.639 2.65824 9.60473 2.22626Z" fill="#8A8A8A"/>
+</svg>
+</span><span>Перезвонить по поводу отгрузки 2-го января</span></span>
+										</td>
+										<td class="account-orders__cell--manager -fw-500" role="cell">
+											<span class="account-orders__tablet-factory -fs-12 -fw-400 dark-gray">Подольсккабель</span>
+											<span class="account-orders__mobile-label dark-gray">Менеджер</span><span>Колокольников И.И.</span>
+										</td>
+										<td class="account-orders__cell--factory -fw-500" role="cell">
+											<span class="account-orders__mobile-label dark-gray">Завод</span><span>Подольсккабель</span>
+										</td>
+										<td class="account-orders__cell--delete text-center" role="cell">
+											<button class="account-orders__delete" type="button" data-order-delete="24536" aria-label="Удалить заказ № БПВЛ 024536">
 												<img src="i/del.svg" alt="">
 											</button>
 										</td>
@@ -663,154 +843,483 @@
 					<div class="tab-pane account-favorites" id="account-favorites" role="tabpanel"
 						aria-labelledby="account-favorites-tab">
 
-						<div class="table-responsive account__scroll" role="region" tabindex="0">
-							<table class="table table-bordered align-middle account__table account-favorites__table">
-								<thead>
-									<tr>
-										<th scope="col">Наименование продукции, ТУ</th>
-										<th scope="col" class="account-favorites__sort-col">
+						<div class="account__scroll">
+							<table class="table table-bordered align-middle account__table account-favorites__table " role="table" aria-label="Избранные товары">
+								<thead role="rowgroup">
+									<tr class="account-favorites__row" role="row">
+										<th scope="col" role="columnheader" class="-fw-500">Наименование продукции, ТУ</th>
+										<th scope="col" role="columnheader" class="account-favorites__sort-col -fw-500">
 											Марка
 											<button type="button" class="account-favorites__sort" data-favorite-sort="text" aria-label="Сортировать по марке">А–Я</button>
 										</th>
-										<th scope="col" class="account-favorites__sort-col">
+										<th scope="col" role="columnheader" class="account-favorites__sort-col -fw-500">
 											Кол-во жил
 											<button type="button" class="account-favorites__sort" data-favorite-sort="number" aria-label="Сортировать по количеству жил">1–9</button>
 										</th>
-										<th scope="col" class="account-favorites__sort-col">
+										<th scope="col" role="columnheader" class="account-favorites__sort-col -fw-500">
 											Сечение
 											<button type="button" class="account-favorites__sort" data-favorite-sort="number" aria-label="Сортировать по сечению">1–9</button>
 										</th>
-										<th scope="col" class="account-favorites__sort-col">
+										<th scope="col" role="columnheader" class="account-favorites__sort-col -fw-500">
 											Напряжение
 											<button type="button" class="account-favorites__sort" data-favorite-sort="number" aria-label="Сортировать по напряжению">1–9</button>
 										</th>
-										<th scope="col" class="account-favorites__sort-col">
+										<th scope="col" role="columnheader" class="account-favorites__sort-col -fw-500">
 											Бренд
 											<button type="button" class="account-favorites__sort" data-favorite-sort="text" aria-label="Сортировать по бренду">А–Я</button>
 										</th>
-										<th scope="col" class="account-favorites__sort-col">
+										<th scope="col" role="columnheader" class="account-favorites__sort-col -fw-500">
 											Поставщик
 											<button type="button" class="account-favorites__sort" data-favorite-sort="text" aria-label="Сортировать по поставщику">А–Я</button>
 										</th>
-										<th scope="col">Наличие<br>на складе</th>
-										<th scope="col">Ед.<br>измер.</th>
-										<th scope="col">Стоимость,<br>руб. с НДС</th>
-										<th scope="col">В корзину</th>
-										<th scope="col">Удалить</th>
+										<th scope="col" role="columnheader" class="-fw-500">Наличие<br>на складе</th>
+										<th scope="col" role="columnheader" class="-fw-500">Ед.<br>измер.</th>
+										<th scope="col" role="columnheader" class="-fw-500">Стоимость,<br>руб. с НДС</th>
+										<th scope="col" role="columnheader" class="-fw-500">В корзину</th>
+										<th scope="col" role="columnheader" class="-fw-500">Удалить</th>
 									</tr>
 								</thead>
 
-								<tbody>
-									<tr>
-										<th scope="row">
-											<span class="account-favorites__product">
-												Кабель ВВГ 3×1,5
-												<span class="account-favorites__arrow" aria-hidden="true"></span>
-											</span>
+								<tbody role="rowgroup">
+									<tr class="account-favorites__row account-favorites__item" role="row">
+										<th scope="row" role="rowheader" class="account-favorites__heading">
+											<button class="account-favorites__product" type="button" data-bs-toggle="collapse" data-bs-target="#account-favorite-offers-1" aria-controls="account-favorite-offers-1" aria-expanded="false">
+												<span>Кабель ВВГ 3×1,5</span><span class="account-favorites__arrow" aria-hidden="true"></span>
+											</button>
 										</th>
-										<td>ВВГ</td>
-										<td data-sort-value="3">3</td>
-										<td data-sort-value="1.5">1,5</td>
-										<td data-sort-value="0.66">0,66</td>
-										<td colspan="7"></td>
-									</tr>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--mark" role="cell">ВВГ</td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--cores" role="cell" data-sort-value="3">3<span class="account-favorites__compact"> жилы</span></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--section" role="cell" data-sort-value="1.5">1,5<span class="account-favorites__compact"> мм²</span></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--voltage" role="cell" data-sort-value="0.66">0,66<span class="account-favorites__compact"> кВ</span></td>
 
-									<tr>
-										<th scope="row">
-											<span class="account-favorites__product">
-												Кабель АВВГ 4×10
-												<span class="account-favorites__arrow" aria-hidden="true"></span>
-											</span>
-										</th>
-										<td>АВВГ</td>
-										<td data-sort-value="4">4</td>
-										<td data-sort-value="10">10</td>
-										<td data-sort-value="1">1,0</td>
-										<td colspan="7"></td>
-									</tr>
+										<td class="account-favorites__details" colspan="7" role="cell" aria-colspan="7">
+											<div class="collapse account-favorites__offers" id="account-favorite-offers-1">
+												<div class="account-favorites__offer-list">
+													<div class="account-favorites__offer-head -fw-500 gray" aria-hidden="true">
+														<span>Бренд · Поставщик</span><span>Наличие</span><span>Цена, ₽ с НДС</span>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">Севкабель</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>Севкабель</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>1&nbsp;500<span class="account-favorites__compact">&nbsp;м</span>
 
-									<tr>
-										<th scope="row">
-											<span class="account-favorites__product">
-												Кабель АВВГ 4×10
-												<span class="account-favorites__arrow" aria-hidden="true"></span>
-											</span>
-										</th>
-										<td>АВВГ</td>
-										<td data-sort-value="4">4</td>
-										<td data-sort-value="10">10</td>
-										<td data-sort-value="1">1,0</td>
-										<td colspan="7"></td>
-									</tr>
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">50,32<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="1-1" aria-label="В корзину: Кабель ВВГ 3×1,5, Севкабель">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="1-1" aria-label="Удалить из избранного: Кабель ВВГ 3×1,5, Севкабель">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">Инкатех</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact ">Поставщик: </span>Инкатех</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>400<span class="account-favorites__compact">&nbsp;м</span>
+															<span class="account-favorites__cuts -fs-12 gray">Отрезки: 100 + 100 + 200</span>
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">65,50<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="1-2" aria-label="В корзину: Кабель ВВГ 3×1,5, Инкатех">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="1-2" aria-label="Удалить из избранного: Кабель ВВГ 3×1,5, Инкатех">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">ЭТМ</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>ЭТМ</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>400<span class="account-favorites__compact">&nbsp;м</span>
 
-									<tr>
-										<th scope="row">
-											<span class="account-favorites__product">
-												Кабель АВВГ 4×10
-												<span class="account-favorites__arrow" aria-hidden="true"></span>
-											</span>
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">65,50<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="1-3" aria-label="В корзину: Кабель ВВГ 3×1,5, ЭТМ">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="1-3" aria-label="Удалить из избранного: Кабель ВВГ 3×1,5, ЭТМ">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									<tr class="account-favorites__row account-favorites__item" role="row">
+										<th scope="row" role="rowheader" class="account-favorites__heading">
+											<button class="account-favorites__product" type="button" data-bs-toggle="collapse" data-bs-target="#account-favorite-offers-2" aria-controls="account-favorite-offers-2" aria-expanded="false">
+												<span>Кабель АВВГ 4×10</span><span class="account-favorites__arrow" aria-hidden="true"></span>
+											</button>
 										</th>
-										<td>АВВГ</td>
-										<td data-sort-value="4">4</td>
-										<td data-sort-value="10">10</td>
-										<td data-sort-value="1">1,0</td>
-										<td colspan="7"></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--mark" role="cell">АВВГ</td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--cores" role="cell" data-sort-value="4">4<span class="account-favorites__compact"> жилы</span></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--section" role="cell" data-sort-value="10">10<span class="account-favorites__compact"> мм²</span></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--voltage" role="cell" data-sort-value="1">1,0<span class="account-favorites__compact"> кВ</span></td>
+
+										<td class="account-favorites__details" colspan="7" role="cell" aria-colspan="7">
+											<div class="collapse account-favorites__offers" id="account-favorite-offers-2">
+												<div class="account-favorites__offer-list">
+													<div class="account-favorites__offer-head -fw-500 gray" aria-hidden="true">
+														<span>Бренд · Поставщик</span><span>Наличие</span><span>Цена, ₽ с НДС</span>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">Севкабель</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>Севкабель</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>1&nbsp;500<span class="account-favorites__compact">&nbsp;м</span>
+
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">50,32<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="2-1" aria-label="В корзину: Кабель АВВГ 4×10, Севкабель">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="2-1" aria-label="Удалить из избранного: Кабель АВВГ 4×10, Севкабель">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">Инкатех</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>Инкатех</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>400<span class="account-favorites__compact">&nbsp;м</span>
+															<span class="account-favorites__cuts -fs-12 gray">Отрезки: 100 + 100 + 200</span>
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">65,50<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="2-2" aria-label="В корзину: Кабель АВВГ 4×10, Инкатех">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="2-2" aria-label="Удалить из избранного: Кабель АВВГ 4×10, Инкатех">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">ЭТМ</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>ЭТМ</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>400<span class="account-favorites__compact">&nbsp;м</span>
+
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">65,50<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="2-3" aria-label="В корзину: Кабель АВВГ 4×10, ЭТМ">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="2-3" aria-label="Удалить из избранного: Кабель АВВГ 4×10, ЭТМ">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									<tr class="account-favorites__row account-favorites__item" role="row">
+										<th scope="row" role="rowheader" class="account-favorites__heading">
+											<button class="account-favorites__product" type="button" data-bs-toggle="collapse" data-bs-target="#account-favorite-offers-3" aria-controls="account-favorite-offers-3" aria-expanded="false">
+												<span>Кабель АВВГ 4×10</span><span class="account-favorites__arrow" aria-hidden="true"></span>
+											</button>
+										</th>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--mark" role="cell">АВВГ</td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--cores" role="cell" data-sort-value="4">4<span class="account-favorites__compact"> жилы</span></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--section" role="cell" data-sort-value="10">10<span class="account-favorites__compact"> мм²</span></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--voltage" role="cell" data-sort-value="1">1,0<span class="account-favorites__compact"> кВ</span></td>
+
+										<td class="account-favorites__details" colspan="7" role="cell" aria-colspan="7">
+											<div class="collapse account-favorites__offers" id="account-favorite-offers-3">
+												<div class="account-favorites__offer-list">
+													<div class="account-favorites__offer-head -fw-500 gray" aria-hidden="true">
+														<span>Бренд · Поставщик</span><span>Наличие</span><span>Цена, ₽ с НДС</span>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">Севкабель</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>Севкабель</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>1&nbsp;500<span class="account-favorites__compact">&nbsp;м</span>
+
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">50,32<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="3-1" aria-label="В корзину: Кабель АВВГ 4×10, Севкабель">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="3-1" aria-label="Удалить из избранного: Кабель АВВГ 4×10, Севкабель">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">Инкатех</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>Инкатех</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>400<span class="account-favorites__compact">&nbsp;м</span>
+															<span class="account-favorites__cuts -fs-12 gray">Отрезки: 100 + 100 + 200</span>
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">65,50<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="3-2" aria-label="В корзину: Кабель АВВГ 4×10, Инкатех">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="3-2" aria-label="Удалить из избранного: Кабель АВВГ 4×10, Инкатех">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">ЭТМ</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>ЭТМ</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>400<span class="account-favorites__compact">&nbsp;м</span>
+
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">65,50<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="3-3" aria-label="В корзину: Кабель АВВГ 4×10, ЭТМ">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="3-3" aria-label="Удалить из избранного: Кабель АВВГ 4×10, ЭТМ">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+									<tr class="account-favorites__row account-favorites__item" role="row">
+										<th scope="row" role="rowheader" class="account-favorites__heading">
+											<button class="account-favorites__product" type="button" data-bs-toggle="collapse" data-bs-target="#account-favorite-offers-4" aria-controls="account-favorite-offers-4" aria-expanded="false">
+												<span>Кабель АВВГ 4×10</span><span class="account-favorites__arrow" aria-hidden="true"></span>
+											</button>
+										</th>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--mark" role="cell">АВВГ</td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--cores" role="cell" data-sort-value="4">4<span class="account-favorites__compact"> жилы</span></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--section" role="cell" data-sort-value="10">10<span class="account-favorites__compact"> мм²</span></td>
+										<td class="account-favorites__spec -fw-500 account-favorites__spec--voltage" role="cell" data-sort-value="1">1,0<span class="account-favorites__compact"> кВ</span></td>
+
+										<td class="account-favorites__details" colspan="7" role="cell" aria-colspan="7">
+											<div class="collapse account-favorites__offers" id="account-favorite-offers-4">
+												<div class="account-favorites__offer-list">
+													<div class="account-favorites__offer-head -fw-500 gray" aria-hidden="true">
+														<span>Бренд · Поставщик</span><span>Наличие</span><span>Цена, ₽ с НДС</span>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">Севкабель</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>Севкабель</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>1&nbsp;500<span class="account-favorites__compact">&nbsp;м</span>
+
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">50,32<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="4-1" aria-label="В корзину: Кабель АВВГ 4×10, Севкабель">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="4-1" aria-label="Удалить из избранного: Кабель АВВГ 4×10, Севкабель">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">Инкатех</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>Инкатех</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>400<span class="account-favorites__compact">&nbsp;м</span>
+															<span class="account-favorites__cuts -fs-12 gray">Отрезки: 100 + 100 + 200</span>
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">65,50<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="4-2" aria-label="В корзину: Кабель АВВГ 4×10, Инкатех">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="4-2" aria-label="Удалить из избранного: Кабель АВВГ 4×10, Инкатех">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+													<div class="account-favorites__offer">
+														<div class="account-favorites__brand -fw-500">ЭТМ</div>
+														<div class="account-favorites__supplier gray -fw-500"><span class="account-favorites__compact">Поставщик: </span>ЭТМ</div>
+														<div class="account-favorites__stock -fw-500">
+															<span class="account-favorites__mobile">В наличии: </span>400<span class="account-favorites__compact">&nbsp;м</span>
+
+														</div>
+														<div class="account-favorites__unit">м</div>
+														<div class="account-favorites__price -fw-700 -fs-18-below-md">65,50<span class="account-favorites__mobile">&nbsp;₽ <span class="-fs-12 -fw-500">/ м</span></span></div>
+														<div class="account-favorites__add-cell d-grid">
+															<button type="button" class="btn btn-outline-success account-favorites__add" data-favorite-add="4-3" aria-label="В корзину: Кабель АВВГ 4×10, ЭТМ">
+																<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.98457 14.8569C6.82735 14.8571 7.51027 15.5612 7.51027 16.4289C7.51014 17.2965 6.82728 17.9998 5.98457 18C5.14171 18 4.45819 17.2966 4.45807 16.4289C4.45807 15.5611 5.14163 14.8569 5.98457 14.8569Z" fill="#1F9B51"/>
+<path d="M12.2104 14.8569C13.0532 14.857 13.7361 15.5611 13.7361 16.4289C13.736 17.2965 13.0532 17.9998 12.2104 18C11.3675 18 10.684 17.2966 10.6839 16.4289C10.6839 15.5611 11.3675 14.8569 12.2104 14.8569Z" fill="#1F9B51"/>
+<path d="M0.932148 0C1.49276 0.00026854 2.03415 0.21237 2.45302 0.595982C2.8718 0.979509 3.13934 1.50784 3.20501 2.08092L3.99239 9.58761H15.3519L16.3315 4.71429H5.765C5.31016 4.71429 4.94143 4.33053 4.94143 3.85714C4.94143 3.38376 5.31016 3 5.765 3H16.4714C16.5551 3 16.6359 3.01271 16.7119 3.03683L16.7648 3H17.2369C17.7277 3.00014 18.0906 3.47029 17.98 3.96261L16.4787 10.5184C16.3985 10.8744 16.0905 11.1269 15.7355 11.127H4.22563L4.41463 11.805C4.43633 11.9962 4.52587 12.1724 4.66557 12.3005C4.80519 12.4285 4.98532 12.4996 5.17226 12.4997H14.4994C14.9208 12.4997 15.2626 12.8518 15.2626 13.2857C15.2624 13.7195 14.9207 14.0709 14.4994 14.0709H5.17226C4.61173 14.0706 4.071 13.8585 3.65219 13.4749C3.23337 13.0914 2.96583 12.5631 2.9002 11.99L1.69057 2.26507C1.6687 2.07408 1.57917 1.89821 1.43964 1.77037C1.29997 1.64249 1.11906 1.57117 0.932148 1.57115H0V0H0.932148Z" fill="#1F9B51"/>
+</svg>
+ В корзину
+															</button>
+														</div>
+														<div class="account-favorites__delete-cell d-grid">
+															<button type="button" class="account-orders__delete account-favorites__delete" data-favorite-remove="4-3" aria-label="Удалить из избранного: Кабель АВВГ 4×10, ЭТМ">
+																<img src="i/del.svg" alt="">
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</td>
 									</tr>
 								</tbody>
 							</table>
 						</div>
 
-						<button class="btn account-favorites__clear -fw-500" type="button" data-favorites-clear> <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.90464 0.359412C10.3838 -0.119802 11.1607 -0.119673 11.64 0.359412C12.1193 0.838691 12.1193 1.61557 11.64 2.09485L7.73465 5.99958L11.6408 9.90511C12.1198 10.3843 12.1196 11.1613 11.6408 11.6405C11.1615 12.1198 10.3839 12.1198 9.90464 11.6405L5.9993 7.73501L2.09475 11.6405C1.61549 12.1198 0.838648 12.1198 0.359392 11.6405C-0.119672 11.1612 -0.1198 10.3843 0.359392 9.90511L4.26394 5.99958L0.359392 2.09485C-0.119769 1.61556 -0.119826 0.83866 0.359392 0.359412C0.838617 -0.119835 1.61548 -0.119773 2.09475 0.359412L5.9993 4.26414L9.90464 0.359412Z" fill="#0A3EA5"/> </svg> </span> Очистить всё </button>
+						<button class="btn account-favorites__clear" type="button" data-favorites-clear> <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M9.90464 0.359412C10.3838 -0.119802 11.1607 -0.119673 11.64 0.359412C12.1193 0.838691 12.1193 1.61557 11.64 2.09485L7.73465 5.99958L11.6408 9.90511C12.1198 10.3843 12.1196 11.1613 11.6408 11.6405C11.1615 12.1198 10.3839 12.1198 9.90464 11.6405L5.9993 7.73501L2.09475 11.6405C1.61549 12.1198 0.838648 12.1198 0.359392 11.6405C-0.119672 11.1612 -0.1198 10.3843 0.359392 9.90511L4.26394 5.99958L0.359392 2.09485C-0.119769 1.61556 -0.119826 0.83866 0.359392 0.359412C0.838617 -0.119835 1.61548 -0.119773 2.09475 0.359412L5.9993 4.26414L9.90464 0.359412Z" fill="#0A3EA5"/> </svg> </span> Очистить всё </button>
 					</div>
 
 					<div class="tab-pane account-profile" id="account-profile" role="tabpanel"
 						aria-labelledby="account-profile-tab">
 
-						<dl class="account-profile__list">
+						<dl class="account-profile__list ">
 							<div class="account-profile__row">
-								<dt>Страна</dt>
+								<dt class="-fw-500">Страна</dt>
 								<dd>
 									<strong>Российская Федерация</strong>
-									<button type="button" class="account-profile__edit" data-profile-field="country"><img src="i/edit.svg" alt=""> Изменить</button>
+									<button type="button" class="account-profile__edit" data-profile-field="country" aria-label="Изменить страну"><img src="i/edit.svg" alt=""> <span class="account-profile__edit-text">Изменить</span></button>
 								</dd>
 							</div>
 
 							<div class="account-profile__row">
-								<dt>Ф.И.О.</dt>
+								<dt class="-fw-500">Ф.И.О.</dt>
 								<dd>
 									<strong>Иванов Иван Иванович</strong>
-									<button type="button" class="account-profile__edit" data-profile-field="name"><img src="i/edit.svg" alt=""> Изменить</button>
+									<button type="button" class="account-profile__edit" data-profile-field="name" aria-label="Изменить Ф.И.О."><img src="i/edit.svg" alt=""> <span class="account-profile__edit-text">Изменить</span></button>
 								</dd>
 							</div>
 
 							<div class="account-profile__row">
-								<dt>Телефон</dt>
+								<dt class="-fw-500">Телефон</dt>
 								<dd>
 									<strong>+7 656 52 45 74</strong>
-									<button type="button" class="account-profile__edit" data-profile-field="phone" data-input-type="tel"><img src="i/edit.svg" alt=""> Изменить</button>
+									<button type="button" class="account-profile__edit" data-profile-field="phone" data-input-type="tel" aria-label="Изменить телефон"><img src="i/edit.svg" alt=""> <span class="account-profile__edit-text">Изменить</span></button>
 								</dd>
 							</div>
 
 							<div class="account-profile__row">
-								<dt>Почта</dt>
+								<dt class="-fw-500">Почта</dt>
 								<dd>
 									<strong>ivanov@yandex.ru</strong>
-									<button type="button" class="account-profile__edit" data-profile-field="email" data-input-type="email"><img src="i/edit.svg" alt=""> Изменить</button>
+									<button type="button" class="account-profile__edit" data-profile-field="email" data-input-type="email" aria-label="Изменить почту"><img src="i/edit.svg" alt=""> <span class="account-profile__edit-text">Изменить</span></button>
 								</dd>
 							</div>
 
 							<div class="account-profile__row">
-								<dt>Город</dt>
+								<dt class="-fw-500">Город</dt>
 								<dd>
 									<strong>Нижний Новгород</strong>
-									<button type="button" class="account-profile__edit" data-profile-field="city"><img src="i/edit.svg" alt=""> Изменить</button>
+									<button type="button" class="account-profile__edit" data-profile-field="city" aria-label="Изменить город"><img src="i/edit.svg" alt=""> <span class="account-profile__edit-text">Изменить</span></button>
 								</dd>
 							</div>
 						</dl>
 
 						<form class="account-profile__form" method="post" hidden>
 							<input type="hidden" name="profile_field">
-							<input class="form-control form-control-sm" type="text" name="profile_value" required>
+							<input class="form-control form-control-sm" type="text" name="profile_value" aria-label="Новое значение поля" required>
 							<button class="btn btn-success btn-sm" type="submit">Сохранить</button>
 							<button class="btn btn-outline-secondary btn-sm" type="button" data-profile-cancel>Отмена</button>
 						</form>
@@ -1008,6 +1517,15 @@
 	<script src="libs/bootstrap/bootstrap.min.js"></script>
 	<script src="libs/swiper/swiper-bundle.min.js"></script>
 	<script src="js/common.js"></script>
+	<script>
+		if (window.matchMedia('(max-width: 1199.98px)').matches) {
+			document.querySelectorAll('.account-favorites__product[aria-controls]').forEach((button) => {
+				const offers = document.getElementById(button.getAttribute('aria-controls'));
+				offers.classList.add('show');
+				button.setAttribute('aria-expanded', 'true');
+			});
+		}
+	</script>
 	
 
 </body>
