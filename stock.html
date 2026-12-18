@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="utf-8">
+	<title>Наличие</title>
+	<meta name="description" content="">
+	<link rel="shortcut icon" href="img/favicon/favicon.ico" type="image/x-icon">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<meta name="theme-color" content="#5C93F5">
+	<meta name="robots" content="noindex, nofollow">
+	<!-- style -->
+	<link rel="stylesheet" href="libs/bootstrap/bootstrap.min.css">
+	<link rel="stylesheet" href="libs/swiper/swiper-bundle.min.css">
+	<link rel="stylesheet" href="libs/fancybox/fancybox.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+	<link rel="stylesheet" href="css/common.css">
+	<link rel="stylesheet" href="css/media.css">
+</head>
+
+<body>
+	<header class="header">
+		<div class="header__top">
+			<div class="container">
+				<div class="header__row row">
+					<div class="header__col-logo col-auto col-lg-2">
+						<a href="#" class="header__logo">
+							<img src="i/logo.svg" alt="logotype">
+						</a>
+					</div>
+					<div class="header__col-menu col-auto col-lg-6">
+						<div class="header__menu" id="header_menu">
+							<ul class="header__nav-list -fw-500">
+								<li class="header__nav-item nav-item">
+									<a class="header__nav-link nav-link black" href="#">О нас</a>
+								</li>
+								<li class="header__nav-item nav-item">
+									<a class="header__nav-link nav-link black" href="#">Оплата</a>
+								</li>
+								<li class="header__nav-item nav-item">
+									<a class="header__nav-link nav-link black" href="#">Доставка</a>
+								</li>
+								<li class="header__nav-item nav-item">
+									<a class="header__nav-link nav-link black" href="#">Акции</a>
+								</li>
+								<li class="header__nav-item nav-item">
+									<a class="header__nav-link nav-link black" href="#">Наличие</a>
+								</li>
+								<li class="header__nav-item nav-item">
+									<a class="header__nav-link nav-link black" href="#">Поставщикам</a>
+								</li>
+								<!--<li class="header__nav-item nav-item parent">
+									<a class="header__nav-link nav-link ar-m gray" href="#">Калькуляторы</a>
+									<ul class="drop-menu">
+										<li>
+											<a class="header__nav-link nav-link" href="#">Калькулятор</a>
+										</li>
+										<li>
+											<a class="header__nav-link nav-link" href="#">Калькулятор</a>
+										</li>
+										<li>
+											<a class="header__nav-link nav-link" href="#">Калькулятор</a>
+										</li>
+									</ul>
+								</li>-->
+								
+							</ul>
+						</div>
+					</div>
+					<div class="header__col-phone col-auto">
+						<div class="header__phone -fs-22 -fw-700 black">
+							<a href="tel:88006000659">8 800 600 06 59</a>
+						</div>
+					</div>
+					<div class="header__col-btn col-btn col-auto">
+						<button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#callback">Заказать звонок</button>
+					</div>
+					<div class="header__col-burger col-burger col-auto">
+						<button class="btn btn-burger js-toggle-menu" > </button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="header__bottom">
+			<div class="container">
+				<div class="header__row row">
+					<div class="header__col-catalog col-auto">
+						<div class="header-catalog">
+							<button class="btn js-open-header-catalog header-catalog__btn btn-reset">
+								<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M9.25 14.5C10.0784 14.5 10.75 15.1716 10.75 16C10.75 16.8284 10.0784 17.5 9.25 17.5H2.75C1.92157 17.5 1.25 16.8284 1.25 16C1.25 15.1716 1.92157 14.5 2.75 14.5H9.25Z" fill="white"/>
+										<path d="M14.25 9.5C15.0784 9.5 15.75 10.1716 15.75 11C15.75 11.8284 15.0784 12.5 14.25 12.5H2.75C1.92157 12.5 1.25 11.8284 1.25 11C1.25 10.1716 1.92157 9.5 2.75 9.5H14.25Z" fill="white"/>
+										<path d="M19.3496 4.5C20.1228 4.5 20.75 5.12719 20.75 5.90039C20.7498 6.67341 20.1227 7.2998 19.3496 7.2998H2.65039C1.87732 7.2998 1.25021 6.67341 1.25 5.90039C1.25 5.12719 1.87719 4.5 2.65039 4.5H19.3496Z" fill="white"/>
+									</svg>
+								Каталог
+							</button>
+							<div class="catalog-menu js-catalog-menu">
+								<div class="container">
+									<div class="catalog__wrap">
+										<div class="tabs">
+											<div class="nav-box nav flex-column">
+												<button class="nav-link active">Подшипники</button>
+												<button class="nav-link">Электродвигатели</button>
+												<button class="nav-link">Кабельно-проводниковая продукция</button>
+												<button class="nav-link">Металлопрокат</button>
+												<button class="nav-link">Насосы</button>
+												<button class="nav-link">Название раздела каталога</button>
+												<button class="nav-link">Название раздела каталога</button>
+												<button class="nav-link">Название раздела каталога</button>
+												<button class="nav-link">Название раздела каталога</button>
+											</div>
+											<div class="tab-content">
+												<div class="tab-item fade show active">
+													<div class="row">
+														<div class="col-xl-4 col-lg-6 col-md-6">
+															<a class="nav-link parent" href="#">Категория подшипника</a>
+															<ul class="sub-menu">
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель телефонный</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель электрический</a>
+																</li>
+															</ul>
+														</div>
+														<div class="col-xl-4 col-lg-6 col-md-6">
+															<a class="nav-link parent" href="#">Категория подшипника</a>
+															<ul class="sub-menu">
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель телефонный</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель электрический</a>
+																</li>
+															</ul>
+														</div>
+														<div class="col-xl-4 col-lg-6 col-md-6">
+															<a class="nav-link parent" href="#">Категория подшипника</a>
+															<ul class="sub-menu">
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель телефонный</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель электрический</a>
+																</li>
+															</ul>
+														</div>
+														<div class="col-xl-4 col-lg-6 col-md-6">
+															<a class="nav-link parent" href="#">Категория подшипника</a>
+															<ul class="sub-menu">
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель телефонный</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель электрический</a>
+																</li>
+															</ul>
+														</div>
+														<div class="col-xl-4 col-lg-6 col-md-6">
+															<a class="nav-link parent" href="#">Категория подшипника</a>
+															<ul class="sub-menu">
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель телефонный</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель электрический</a>
+																</li>
+															</ul>
+														</div>
+														<div class="col-xl-4 col-lg-6 col-md-6">
+															<a class="nav-link parent" href="#">Категория подшипника</a>
+															<ul class="sub-menu">
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Подраздел и его название</a>
+																</li>
+																
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель телефонный</a>
+																</li>
+																<li class="nav-item">
+																	<a href="#" class="nav-link">Кабель электрический</a>
+																</li>
+															</ul>
+														</div>
+													</div>
+													
+												</div>
+												<div class="tab-item fade">222</div>
+												<div class="tab-item fade">333</div>
+												<div class="tab-item fade">444</div>
+												<div class="tab-item fade">...</div>
+												<div class="tab-item fade">...</div>
+												<div class="tab-item fade">...</div>
+												<div class="tab-item fade">...</div>
+												<div class="tab-item fade">...</div>
+												<div class="tab-item fade">...</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="mobil-drop" id="mobil-menu">
+								<button class="btn header-catalog__btn js-open-mobil-catalog">
+									<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M9.25 14.5C10.0784 14.5 10.75 15.1716 10.75 16C10.75 16.8284 10.0784 17.5 9.25 17.5H2.75C1.92157 17.5 1.25 16.8284 1.25 16C1.25 15.1716 1.92157 14.5 2.75 14.5H9.25Z" fill="white"/>
+										<path d="M14.25 9.5C15.0784 9.5 15.75 10.1716 15.75 11C15.75 11.8284 15.0784 12.5 14.25 12.5H2.75C1.92157 12.5 1.25 11.8284 1.25 11C1.25 10.1716 1.92157 9.5 2.75 9.5H14.25Z" fill="white"/>
+										<path d="M19.3496 4.5C20.1228 4.5 20.75 5.12719 20.75 5.90039C20.7498 6.67341 20.1227 7.2998 19.3496 7.2998H2.65039C1.87732 7.2998 1.25021 6.67341 1.25 5.90039C1.25 5.12719 1.87719 4.5 2.65039 4.5H19.3496Z" fill="white"/>
+									</svg>
+
+									Каталог
+								</button>
+								<div class="catalog-drop">
+									<ul class="catalog-menu">
+										<li class="nav-item">
+											<a href="#" class="nav-link parent">Кабельно-проводниковая продукция</a>
+											<ul class="sub-menu">
+												<li class="nav-item">
+													<a href="#" class="nav-link -back">Вернуться назад</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link -title">Кабельно-проводниковая продукция</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+
+											</ul>
+										</li>
+										<li class="nav-item">
+											<a href="#" class="nav-link parent">Подшипники</a>
+											<ul class="sub-menu">
+												<li class="nav-item">
+													<a href="#" class="nav-link -back">Вернуться назад</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link -title">Подшипники</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+
+											</ul>
+										</li>
+										<li class="nav-item">
+											<a href="#" class="nav-link parent">Насосы и насосное оборудование</a>
+											<ul class="sub-menu">
+												<li class="nav-item">
+													<a href="#" class="nav-link -back">Вернуться назад</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link -title">Насосы и насосное оборудование</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+
+											</ul>
+										</li>
+										<li class="nav-item">
+											<a href="#" class="nav-link parent">Металлопрокат</a>
+											<ul class="sub-menu">
+												<li class="nav-item">
+													<a href="#" class="nav-link -back">Вернуться назад</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link -title">Металлопрокат</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+												<li class="nav-item">
+													<a href="#" class="nav-link">Название подраздела</a>
+												</li>
+
+											</ul>
+										</li>
+
+									</ul>
+								</div>
+								<ul class="items-menu">
+									<li class="nav-item">
+										<a class="nav-link ar-m gray" href="#">О компании</a>
+									</li>
+									<li class="nav-item">
+										<a class="nav-link ar-m gray" href="#">Как сделать заказ</a>
+									</li>
+									<li class="nav-item">
+										<a class="nav-link ar-m gray" href="#">Оплата и доставка</a>
+									</li>
+									<li class="nav-item">
+										<a class="nav-link ar-m gray" href="#">Новости</a>
+									</li>
+									<li class="nav-item parent">
+										<a class="nav-link ar-m gray" href="#">Калькуляторы</a>
+										<ul class="drop-menu">
+											<li>
+												<a class="nav-link" href="#">Калькулятор</a>
+											</li>
+											<li>
+												<a class="nav-link" href="#">Калькулятор</a>
+											</li>
+											<li>
+												<a class="nav-link" href="#">Калькулятор</a>
+											</li>
+										</ul>
+									</li>
+									<li class="nav-item">
+										<a class="nav-link ar-m gray" href="#">Контакты</a>
+									</li>
+								</ul>
+								<div class="mobil-drop__bottom">
+									<div class="header__geo ar-m">
+										<span>г. Москва</span>
+									</div>
+									<div class="header__phone ar-sb">
+										<a href="tel:88001234567">8 (800) 123-45-67</a>
+									</div>
+								</div>
+								
+
+							</div>
+						</div>
+					</div>
+					<div class="header__col-search col-auto">
+						<form class="header__search">
+							<input placeholder="Поиск по каталогу" autocomplete="off" class="header__search-input"
+								type="search" name="search" id="search">
+							<button class="btn header__search-button btn-reset"></button>
+						</form>
+					</div>
+					<div class="header__col-control col-auto">
+						<div class="header__control -fw-500 ">
+							<a href="#" class="btn black header__favorites">Избранное</a>
+							<a href="#" class="btn black header__orders">Заказы</a>
+							<a href="#" class="btn black header__card">
+								<span class="header__card-icon">
+									<span class="header__card-count">10</span>
+								</span>
+								Корзина
+							</a>
+							<a href="#authLogin" class="btn black header__lk"
+	data-bs-toggle="modal" data-bs-target="#authLogin">Войти</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+	</header>
+
+	<main class="main">
+		<div class="breadcrumbs">
+			<div class="container">
+				<nav>
+					<ol class="breadcrumb">
+						<li class="breadcrumb-item"><a href="#">Главная</a></li>
+						<li class="breadcrumb-item active">Наличие</li>
+					</ol>
+				</nav>
+			</div>
+		</div>
+		<div class="page stock">
+			<div class="container">
+
+				<h1>Складские остатки на <time datetime="2026-11-26">26.11.2026</time></h1>
+				<ul class="stock__files">
+					<li class="stock-file">
+						<span class="stock-file__icon">
+							<img src="i/xlsx.svg" alt="">
+						</span>
+						<h2 class="stock-file__title -fs-24 -fw-700 -fs-20-below-xl">Кабельная продукция</h2>
+						<p class="stock-file__meta -fw-500">XLSX · обновлён <time datetime="2026-11-26T07:00">26.11.2026 07:00</time></p>
+						<a class="stock-file__download" href="#" download>
+							<span class="stock-file__download-icon"></span>Скачать</a>
+					</li>
+					<li class="stock-file">
+						<span class="stock-file__icon">
+							<img src="i/xlsx.svg" alt="">
+						</span>
+						<h2 class="stock-file__title -fs-24 -fw-700 -fs-20-below-xl">Трансформаторы</h2>
+						<p class="stock-file__meta -fw-500">XLSX · обновлён <time datetime="2026-11-26T07:00">26.11.2026 07:00</time></p>
+						<a class="stock-file__download" href="#" download>
+							<span class="stock-file__download-icon"></span>Скачать</a>
+					</li>
+					<li class="stock-file">
+						<span class="stock-file__icon">
+							<img src="i/xlsx.svg" alt="">
+						</span>
+						<h2 class="stock-file__title -fs-24 -fw-700 -fs-20-below-xl">Арматура</h2>
+						<p class="stock-file__meta -fw-500">XLSX · обновлён <time datetime="2026-11-26T07:00">26.11.2026 07:00</time></p>
+						<a class="stock-file__download" href="#" download>
+							<span class="stock-file__download-icon"></span>Скачать</a>
+					</li>
+				</ul>
+				<div class="stock-format">
+					<h2 class="stock-format__title">Формат файла</h2>
+					<p class="stock-format__intro -fw-500">Предварительный состав столбцов</p>
+
+					<table class="stock-format__table -fw-500">
+						<colgroup>
+							<col class="stock-format__warehouse">
+							<col class="stock-format__product">
+							<col class="stock-format__unit">
+							<col class="stock-format__quantity">
+							<col class="stock-format__packaging">
+							<col class="stock-format__weight">
+							<col class="stock-format__serial">
+						</colgroup>
+						<thead class="stock-format__head gray">
+							<tr >
+								<th class="-fw-500" scope="col">Склад/Завод</th>
+								<th class="-fw-500" scope="col">Наименование, ТУ</th>
+								<th class="-fw-500" scope="col">Ед. изм.</th>
+								<th class="-fw-500" scope="col">Кол-во</th>
+								<th class="-fw-500" scope="col">Тип тары</th>
+								<th class="-fw-500" scope="col">Вес брутто, кг</th>
+								<th class="-fw-500" scope="col">Номер барабана / серии</th>
+							</tr>
+						</thead>
+						<tbody class="stock-format__body">
+							<tr class="stock-format__row bg-gray">
+								<td><span class="stock-format__label gray">Склад/Завод</span>СЕВ, Склад 1</td>
+								<td><span class="stock-format__label gray">Наименование, ТУ</span>ВВГнг(А)-LS 3х2,5 ок-0,66 ГОСТ 31996-2012</td>
+								<td><span class="stock-format__label gray">Ед. изм.</span>м</td>
+								<td><span class="stock-format__label gray">Кол-во</span>1500</td>
+								<td><span class="stock-format__label gray">Тип тары</span>Барабан № 10</td>
+								<td><span class="stock-format__label gray">Вес брутто, кг</span>412</td>
+								<td><span class="stock-format__label gray">Номер барабана / серии</span>Б-10-24581</td>
+							</tr>
+							<tr class="stock-format__row bg-gray">
+								<td><span class="stock-format__label gray">Склад/Завод</span>Инкатех, Склад 2</td>
+								<td><span class="stock-format__label gray">Наименование, ТУ</span>АВБбШв 4х120 мс-1 ГОСТ 31996-2012</td>
+								<td><span class="stock-format__label gray">Ед. изм.</span>м</td>
+								<td><span class="stock-format__label gray">Кол-во</span>350</td>
+								<td><span class="stock-format__label gray">Тип тары</span>Барабан № 18</td>
+								<td><span class="stock-format__label gray">Вес брутто, кг</span>1&nbsp;980</td>
+								<td><span class="stock-format__label gray">Номер барабана / серии</span>Б-18-00932</td>
+							</tr>
+							<tr class="stock-format__row bg-gray">
+								<td><span class="stock-format__label gray">Склад/Завод</span>ХКА, Склад 1</td>
+								<td><span class="stock-format__label gray">Наименование, ТУ</span>КВВГнг(А)-LS 10х1,5 ГОСТ 26411-85</td>
+								<td><span class="stock-format__label gray">Ед. изм.</span>м</td>
+								<td><span class="stock-format__label gray">Кол-во</span>200</td>
+								<td><span class="stock-format__label gray">Тип тары</span>Бухта</td>
+								<td><span class="stock-format__label gray">Вес брутто, кг</span>48</td>
+								<td><span class="stock-format__label gray">Номер барабана / серии</span>С-2025-1173</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				
+				
+				
+
+				
+				
+
+				
+			</div>
+		</div>	
+	</main>
+	<footer class="footer">
+		<div class="container">
+			<div class="footer__wrap bg-black">
+				<div class="footer__head d-flex align-items-center justify-content-between gap-3">
+
+					<a class="footer__logo" href="/"><img src="i/flogo.svg" alt=""></a>
+
+					<a class="footer__up" href="#page-top">
+						<span class="footer__arrow">
+							<svg width="15" height="20" viewBox="0 0 15 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M6.36403 18.9999L6.36403 3.41399L1.70681 8.07121C1.31626 8.46144 0.68317 8.46164 0.292745 8.07121C-0.0976809 7.68079 -0.097483 7.0477 0.292745 6.65715L6.657 0.292894C7.04753 -0.0976308 7.68054 -0.0976308 8.07106 0.292894L14.4353 6.65715C14.8255 7.0477 14.8257 7.68079 14.4353 8.07121C14.0449 8.46164 13.4118 8.46144 13.0213 8.07121L8.36403 3.41399L8.36403 18.9999C8.36403 19.5522 7.91632 19.9999 7.36403 19.9999C6.81175 19.9999 6.36403 19.5522 6.36403 18.9999Z" fill="white"/>
+							</svg>
+						</span>
+						<span>наверх</span>
+					</a>
+				</div>
+
+				<div class="row gy-4 gx-xl-4 footer-row">
+					<div class="col-12 col-md-6 col-xl-9 d-flex flex-column col-menu">
+					
+						<nav class="footer__menus mb-4">
+							<div class="row g-4">
+								<div class="col-12 col-sm-6 col-lg-4">
+									<h2 class="footer__heading white -fs-18 -fs-700">Компания</h2>
+									<ul class="footer__links">
+										<li><a href="/about/">О компании</a></li>
+										<li><a href="/requisites/">Реквизиты</a></li>
+										<li><a href="/certificates/">Сертификаты</a></li>
+										<li><a href="/manufacturers/">Производители</a></li>
+										<li><a href="/legal/">Правовая информация</a></li>
+										<li><a href="/recommendation-rules/">Правила применения рекомендательных технологий</a></li>
+									</ul>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-2">
+									<div class="footer__groups">
+										<h2 class="footer__heading white -fs-18 -fs-700">Акции</h2>
+										<ul class="footer__links">
+											<li><a href="/actions/">Наши акции</a></li>
+										</ul>
+									</div>
+
+									<div class="footer__groups">
+										<h2 class="footer__heading white -fs-18 -fs-700">Компаниям</h2>
+										<ul class="footer__links">
+											<li><a href="/suppliers/">Поставщикам</a></li>
+											<li><a href="/organizations/">Организациям</a></li>
+										</ul>
+									</div>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-3">
+									<h2 class="footer__heading white -fs-18 -fs-700">Получение и оплата</h2>
+									<ul class="footer__links">
+										<li><a href="/delivery/courier/">Доставка курьером</a></li>
+										<li><a href="/delivery/transport/">Доставка транспортной компанией</a></li>
+										<li><a href="/delivery/pickup/">Самовывоз</a></li>
+										<li><a href="/payment/">Способы оплаты</a></li>
+										<li><a href="/partners/">Партнёрская программа</a></li>
+									</ul>
+								</div>
+
+								<div class="col-12 col-sm-6 col-lg-3">
+									<h2 class="footer__heading white -fs-18 -fs-700">Сервис и поддержка</h2>
+									<ul class="footer__links">
+										<li><a href="/service/">Сервисный центр</a></li>
+										<li><a href="/feedback/">Обратная связь</a></li>
+										<li><a href="/help/">Помощь по работе с сайтом</a></li>
+									</ul>
+								</div>
+							</div>
+						</nav>
+
+						<div class="footer__bottom d-flex flex-wrap align-items-center mt-auto">
+							
+							<div class="footer__holding">
+								<img src="i/akron-logo.svg" alt="">
+							</div>
+
+							<span>© 2026 г. Kab.ru</span>
+							<a href="/privacy/">Политика конфиденциальности</a>
+						</div>
+					</div>
+
+					<div class="col-12 col-md-6 col-lg-5 col-xl-3 col-app">
+						<div class="footer__app">
+							<h2 class="footer__heading white -fs-18 -fw-600" id="footer-app-title">Мобильное приложение</h2>
+
+							<div class="footer__qr-row">
+								<div class="footer__qr footer__qr--placeholder"><img src="i/qr.svg" alt=""></div>
+								<p>Сканируйте и скачивайте наше мобильное приложение</p>
+							</div>
+
+							<div class="footer__stores">
+								
+								<a href="#" class="footer__store">
+									<img src="i/app_store.svg" alt="">
+								</a>
+								<a href="#" class="footer__store">
+									<img src="i/google_play.svg" alt="">
+								</a>
+								<a href="#" class="footer__store">
+									<img src="i/rustore.svg" alt="">
+								</a>
+								<a href="#" class="footer__store">
+									<img src="i/appgallery.svg" alt="">
+								</a>
+							</div>
+						</div>
+						<div class="footer__chat">
+							<button class="btn btn-chat w-100">Чат с менеджером</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+  </footer>
+
+	<!--<div class="cookie">
+		<div class="cookie__text">
+			Я соглашаюсь с использованием файлов cookie владельцем сайта в соответствии с  <a href="#">«Политикой в отношении файлов cookie»</a>, в том числе на передачу данных, указанных в политике, третьим лицам, статистическим службам сети Интернет
+		</div>
+		<button class="btn cookie__btn btn-secondary">Я согласен</button>
+	</div>-->
+
+<div class="modal fade auth-modal" id="authLogin" tabindex="-1" aria-labelledby="authLoginTitle" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<div class="modal-title auth-modal__title -fs-22 -fw-700" id="authLoginTitle">Войти</div>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+			</div>
+			<div class="modal-body">
+				<form action="/" method="post" class="popup__form form auth-modal__form" data-auth-login>
+					<div class="auth-modal__fields">
+						<div class="form-field">
+							<input type="text" name="USER_LOGIN" id="authLoginName" class="form-control" autocomplete="username" placeholder=" " required>
+							<label class="form-field__label" for="authLoginName">Логин<span aria-hidden="true">*</span></label>
+						</div>
+						<div class="form-field">
+							<input type="password" name="USER_PASSWORD" id="authLoginPassword" class="form-control" autocomplete="current-password" placeholder=" " required>
+							<label class="form-field__label" for="authLoginPassword">Пароль<span aria-hidden="true">*</span></label>
+						</div>
+					</div>
+					<button type="button" class="auth-modal__link auth-modal__forgot" data-bs-toggle="modal" data-bs-target="#authRecovery">Не помните пароль?</button>
+
+					<p class="auth-modal__notice auth-modal__notice--error" id="authLoginError" role="alert" hidden>
+						<span class="auth-modal__notice-icon"></span>
+						<span>Проверьте логин и пароль.</span>
+					</p>
+
+					<div class="auth-modal__actions">
+						<button type="submit" class="btn btn-third auth-modal__submit" data-auth-submit disabled>Войти</button>
+						<p class="auth-modal__signup">Нет аккаунта? <a class="auth-modal__link" href="#">Зарегистрироваться</a></p>
+					</div>
+
+					<div class="form__agree form-check auth-modal__agree">
+						<input type="checkbox" name="personal_data" value="1" id="authLoginAgree" class="form-check-input auth-modal__check custom-checkbox" data-auth-consent required>
+						<label for="authLoginAgree" class="form-check-label gray -fs-14">
+							Я даю согласие на <a href="#">обработку персональных данных</a> и рекламную рассылку
+						</label>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade auth-modal" id="authRecovery" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2 class="modal-title auth-modal__title -fs-22 -fw-700" id="authRecoveryTitle">Восстановление пароля</h2>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+			</div>
+			<div class="modal-body">
+				
+				<form action="/" method="post" class="popup__form form auth-modal__form">
+					<div class="auth-modal__fields">
+						<div class="form-field">
+							<input type="text" name="USER_LOGIN" id="authRecoveryName" class="form-control" autocomplete="username" placeholder=" " required aria-invalid="true" aria-describedby="authRecoveryError">
+							<label class="form-field__label" for="authRecoveryName">Логин<span aria-hidden="true">*</span></label>
+						</div>
+						<div class="form-field">
+							<input type="tel" name="USER_PHONE_NUMBER" id="authRecoveryPhone" class="form-control phone" autocomplete="tel" placeholder=" " required >
+							<label class="form-field__label" for="authRecoveryPhone">Телефон<span aria-hidden="true">*</span></label>
+						</div>
+					</div>
+
+					<!-- При ошибке покажем authRecoveryError и добавим затронутым полям aria-invalid="true" и aria-describedby="authRecoveryError". -->
+					<p class="auth-modal__notice auth-modal__notice--error -fw-500" id="authRecoveryError">
+						<span class="auth-modal__notice-icon"></span>
+						<span>Комбинация логина и телефона не найдена. Проверьте данные или обратитесь в поддержку: 8 800 600-06-59.</span>
+					</p>
+
+					<button type="submit" class="btn btn-third auth-modal__submit auth-modal__submit--full">Получить временный пароль по СМС</button>
+
+					<!-- Покажем authRecoverySuccess после подтверждения отправки от сервера. -->
+					<p class="auth-modal__notice auth-modal__notice--success -fw-500" id="authRecoverySuccess">
+						<span class="auth-modal__notice-icon"></span>
+						<span>Состояние успеха: «Временный пароль отправлен на +7 900 ***-**-00. Смените его после входа».</span>
+					</p>
+				</form>
+
+				<button type="button" class="auth-modal__link auth-modal__back" data-bs-toggle="modal" data-bs-target="#authLogin">
+					<span class="back"></span> Вернуться ко входу
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade callback-modal" id="callback" tabindex="-1"
+		aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header pb-30">
+				<h2 class="modal-title subtitle -fs-22 -fw-700" id="callbackTitle">Заказать звонок</h2>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button> </div>
+			<div class="modal-body">
+				<form action="/" method="post" class="popup__form form">
+					<div class="d-grid gap-2 pb-20">
+						<div class="form-field">
+							<input type="text" name="name" id="callbackName" class="form-control" autocomplete="name" placeholder=" " required>
+							<label for="callbackName" class="form-field__label">
+								Имя<span>*</span>
+							</label>
+						</div>
+
+						<div class="form-field">
+							<input type="tel" name="phone" id="callbackPhone" class="form-control phone" autocomplete="tel" placeholder=" " required>
+							<label for="callbackPhone" class="form-field__label">
+								Телефон<span>*</span>
+							</label>
+						</div>
+					</div>
+					<div class="form__btn pb-15">
+						<button type="submit" class="btn btn-third rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#success" data-bs-dismiss="modal">
+							Отправить
+						</button>
+					</div>
+					<div class="form__agree form-check">
+						<input type="checkbox" name="personal_data" value="1" id="callbackAgree" class="form-check-input custom-checkbox" required>
+						<label for="callbackAgree" class="form-check-label">
+							Я даю согласие на
+							<a href="/personal-data/">обработку персональных данных</a>
+							и рекламную рассылку
+						</label>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="success" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body center">
+				<img src="i/icon-modal-ok.svg" alt="" class="success-icon">
+				<div class="modal-title -fs-22 -fw-700 green uppercase">Спасибо. <br> Ваш заказ принят.</div>
+				<div class="modal-text -fw-500">В ближайшее время с вами свяжется менеджер для уточнения всех деталей.</div>
+				<div class="form__btn">
+					<button type="button" class="btn btn-back w-100" data-bs-dismiss="modal">Вернуться к покупкам</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+	<script src="libs/bootstrap/bootstrap.min.js"></script>
+	<script src="libs/swiper/swiper-bundle.min.js"></script>
+	<script src="libs/fancybox/fancybox.umd.js"></script>
+	<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU&amp;apikey=1eaf3891-9697-402a-83a5-6de04a924344"></script>
+	<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+	<script src="js/common.js"></script>
+	
+
+</body>
+</html>

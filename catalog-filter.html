@@ -13,6 +13,7 @@
 	<!-- style -->
 	<link rel="stylesheet" href="libs/bootstrap/bootstrap.min.css">
 	<link rel="stylesheet" href="libs/swiper/swiper-bundle.min.css">
+	<link rel="stylesheet" href="libs/fancybox/fancybox.css">
 
 	<link rel="stylesheet" href="css/common.css">
 	<link rel="stylesheet" href="css/media.css">
@@ -73,7 +74,7 @@
 						</div>
 					</div>
 					<div class="header__col-btn col-btn col-auto">
-						<button class="btn btn-secondary -fs-14" data-bs-toggle="modal" data-bs-target="#callback">Заказать звонок</button>
+						<button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#callback">Заказать звонок</button>
 					</div>
 					<div class="header__col-burger col-burger col-auto">
 						<button class="btn btn-burger js-toggle-menu" > </button>
@@ -439,8 +440,14 @@
 						<div class="header__control -fw-500 ">
 							<a href="#" class="btn black header__favorites">Избранное</a>
 							<a href="#" class="btn black header__orders">Заказы</a>
-							<a href="#" class="btn black header__card">Корзина</a>
-							<a href="#" class="btn black header__lk">Войти</a>
+							<a href="#" class="btn black header__card">
+								<span class="header__card-icon">
+									<span class="header__card-count">10</span>
+								</span>
+								Корзина
+							</a>
+							<a href="#authLogin" class="btn black header__lk"
+	data-bs-toggle="modal" data-bs-target="#authLogin">Войти</a>
 						</div>
 					</div>
 				</div>
@@ -452,11 +459,11 @@
 	<main class="main">
 		<div class="breadcrumbs">
 			<div class="container">
-				<nav aria-label="breadcrumb">
+				<nav>
 					<ol class="breadcrumb">
 						<li class="breadcrumb-item"><a href="#">Главная</a></li>
 						<li class="breadcrumb-item"><a href="#">Каталог</a></li>
-						<li class="breadcrumb-item active" aria-current="page">Кабели для погружных нефтяных электронасосов</li>
+						<li class="breadcrumb-item active">Кабели для погружных нефтяных электронасосов</li>
 					</ol>
 				</nav>
 			</div>
@@ -479,11 +486,11 @@
 											</svg>
 										</button>
 										<div class="filter__panel" id="filter-brand">
-											<div class="filter__options" role="group" aria-labelledby="filter-brand-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="7">
 														<div class="filter__search">
-																<input class="filter__input" type="search" placeholder="Найти" aria-label="Поиск по значениям: Марка" data-filter-search>
+																<input class="filter__input" type="search" placeholder="Найти" data-filter-search>
 																<img src="i/fsearch.svg" width="18" height="18" alt="">
 														</div>
 														<div class="filter__list" id="filter-brand-values">
@@ -524,7 +531,7 @@
 																		<span class="filter__option-text">ВВГнг-LS</span>
 																</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-brand-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -541,22 +548,22 @@
 											</svg>
                     </button>
                     <div class="filter__panel" id="filter-price">
-											<div class="filter__options" role="group" aria-labelledby="filter-price-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__price">
 															<div class="filter__ranges">
-																	<div class="filter__rail" aria-hidden="true"></div>
+																	<div class="filter__rail"></div>
 																	<input class="filter__range" type="range" min="10.94" max="105000" step="0.01" value="10.94" data-price-range="min">
 																	<input class="filter__range" type="range" min="10.94" max="105000" step="0.01" value="79856.68" data-price-range="max">
 															</div>
 															<div class="filter__price-fields">
 																	<label class="filter__price-field">
 																		<span>от</span>
-																		<input class="filter__input" type="number" inputmode="decimal" min="10.94" max="105000" step="0.01" name="price_min" value="10.94" aria-label="Цена от" data-price-field="min">
+																		<input class="filter__input" type="number" inputmode="decimal" min="10.94" max="105000" step="0.01" name="price_min" value="10.94" data-price-field="min">
 																	</label>
 																	<label class="filter__price-field">
 																			<span>до</span>
-																			<input class="filter__input" type="number" inputmode="decimal" min="10.94" max="105000" step="0.01" name="price_max" value="79856.68" aria-label="Цена до" data-price-field="max">
+																			<input class="filter__input" type="number" inputmode="decimal" min="10.94" max="105000" step="0.01" name="price_max" value="79856.68" data-price-field="max">
 																	</label>
 															</div>
 													</div>
@@ -574,7 +581,7 @@
 											</svg>
 										</button>
 										<div class="filter__panel" id="filter-isolation">
-											<div class="filter__options" role="group" aria-labelledby="filter-isolation-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -619,7 +626,7 @@
 																<span class="filter__option-text">фторопластовая</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-isolation-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -638,7 +645,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-tensileforce">
-											<div class="filter__options" role="group" aria-labelledby="filter-tensileforce-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -683,7 +690,7 @@
 																<span class="filter__option-text">11</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-tensileforce-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -701,7 +708,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-rendition">
-											<div class="filter__options" role="group" aria-labelledby="filter-rendition-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -742,7 +749,7 @@
 																<span class="filter__option-text">морозостойкий</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-rendition-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -760,7 +767,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-type">
-											<div class="filter__options" role="group" aria-labelledby="filter-type-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -805,7 +812,7 @@
 																<span class="filter__option-text">контрольный</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-type-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -823,7 +830,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-quantity">
-											<div class="filter__options" role="group" aria-labelledby="filter-quantity-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -868,7 +875,7 @@
 																<span class="filter__option-text">9</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-quantity-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -886,7 +893,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-awg">
-											<div class="filter__options" role="group" aria-labelledby="filter-awg-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -927,7 +934,7 @@
 																<span class="filter__option-text">18</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-awg-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -945,7 +952,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-manufacturer">
-											<div class="filter__options" role="group" aria-labelledby="filter-manufacturer-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -986,7 +993,7 @@
 																<span class="filter__option-text">Unika</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-manufacturer-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1005,7 +1012,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-maxt">
-											<div class="filter__options" role="group" aria-labelledby="filter-maxt-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -1042,7 +1049,7 @@
 																<span class="filter__option-text">45</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-maxt-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1061,7 +1068,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-shell">
-											<div class="filter__options" role="group" aria-labelledby="filter-shell-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -1102,7 +1109,7 @@
 																<span class="filter__option-text">полимерная композиция</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-shell-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1120,7 +1127,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-inst">
-											<div class="filter__options" role="group" aria-labelledby="filter-inst-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -1161,7 +1168,7 @@
 																<span class="filter__option-text">коллектор</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-inst-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1180,7 +1187,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-use">
-											<div class="filter__options" role="group" aria-labelledby="filter-use-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -1213,7 +1220,7 @@
 																<span class="filter__option-text">подвижные механизмы</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-use-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1232,7 +1239,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-material">
-											<div class="filter__options" role="group" aria-labelledby="filter-material-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -1273,7 +1280,7 @@
 																<span class="filter__option-text">константан</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-material-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1292,7 +1299,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-impedance">
-											<div class="filter__options" role="group" aria-labelledby="filter-impedance-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -1337,7 +1344,7 @@
 																<span class="filter__option-text">100 Ом</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-impedance-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1356,7 +1363,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-cross">
-											<div class="filter__options" role="group" aria-labelledby="filter-cross-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -1397,7 +1404,7 @@
 																<span class="filter__option-text">50</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-cross-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1416,7 +1423,7 @@
 										</button>
 
 										<div class="filter__panel" id="filter-color">
-											<div class="filter__options" role="group" aria-labelledby="filter-color-toggle">
+											<div class="filter__options">
 												<div class="filter__body">
 													<div class="filter__values" data-filter-limit="8">
 														<div class="filter__search">
@@ -1457,7 +1464,7 @@
 																<span class="filter__option-text">коричневый</span>
 															</label>
 														</div>
-														<p class="filter__empty" role="status" data-filter-empty hidden>Ничего не найдено</p>
+														<p class="filter__empty" data-filter-empty hidden>Ничего не найдено</p>
 														<button class="btn filter__more link-more gray" type="button" aria-controls="filter-color-values" aria-expanded="false" data-filter-more>посмотреть всё</button>
 													</div>
 												</div>
@@ -1472,7 +1479,7 @@
 						<div class="catalog__content col-12 col-lg-8 col-xl-9">
 							<!-- quick-filters -->
 							<div class="catalog__quick-filters quick-filters row g-3 pb-30"
-               role="group">
+              >
 
 								<div class="quick-filters__group col-12 col-xl-6">
 									<div class="quick-filters__title -fs-16 -fw-700">Сечение жил</div>
@@ -1626,9 +1633,9 @@
 
 							</div>
 
-							<div class="catalog__mobile-tools d-flex d-lg-none" role="group">
+							<div class="catalog__mobile-tools d-flex d-lg-none">
 								<button type="button" class="btn btn-third catalog__filter-button" data-bs-toggle="modal"
-										data-bs-target="#catalogFilterModal" aria-haspopup="dialog" aria-label="Фильтр">
+										data-bs-target="#catalogFilterModal" aria-haspopup="dialog">
 									<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 										<path d="M13.8462 12.4615C14.8886 12.4615 15.7961 13.0377 16.2686 13.8887H16.7073C17.4211 13.8887 18 14.4903 18 15.2314C17.9997 15.9724 17.4209 16.5728 16.7073 16.5728H16.2686C15.7961 17.4238 14.8886 18 13.8462 18C12.8037 18 11.8962 17.4238 11.4238 16.5728H1.29267C0.579133 16.5728 0.000302274 15.9724 0 15.2314C0 14.4903 0.578946 13.8887 1.29267 13.8887H11.4238C11.8962 13.0377 12.8037 12.4615 13.8462 12.4615Z" fill="white"/>
 										<path d="M9 6.23077C10.0424 6.23077 10.9499 6.80694 11.4224 7.65798H16.7073C17.4211 7.65798 18 8.2595 18 9.00068C17.9997 9.74158 17.4209 10.342 16.7073 10.342H11.4224C10.9499 11.1931 10.0424 11.7692 9 11.7692C7.95759 11.7692 7.05009 11.1931 6.5776 10.342H1.29267C0.579133 10.342 0.000302274 9.74158 0 9.00068C0 8.2595 0.578946 7.65798 1.29267 7.65798H6.5776C7.05009 6.80694 7.95759 6.23077 9 6.23077Z" fill="white"/>
@@ -1655,7 +1662,7 @@
 								<div class="row catalog-toolbar-row">
 									<div class="col-6 col-lg-auto">
 										<select class="form-select -fw-500" form="catalog-filter"
-														name="sort" aria-label="Сортировка">
+														name="sort">
 											<option value="popular">Популярные</option>
 											<option value="price-asc">Сначала дешевле</option>
 											<option value="price-desc">Сначала дороже</option>
@@ -1664,7 +1671,7 @@
 
 									<div class="col-6 col-lg-auto">
 										<select class="form-select black -fw-500" form="catalog-filter"
-														name="page_size" aria-label="Товаров на странице">
+														name="page_size">
 											<option value="36"><span class="gray">Показать по:</span> 36</option>
 											<option value="72"><span class="gray">Показать по:</span> 72</option>
 										</select>
@@ -1672,7 +1679,7 @@
 
 									<div class="col-6 col-lg-auto">
 										<select class="form-select -fw-500" form="catalog-filter"
-														name="manufacturer" aria-label="Бренд">
+														name="manufacturer">
 											<option value="">Бренд</option>
 											<option value="sevkabel">Севкабель</option>
 										</select>
@@ -1681,17 +1688,17 @@
 									<div class="col-6 col-lg-auto">
 										<div class="catalog-toolbar__search">
 											<input type="search" class="form-control" form="catalog-filter"
-														name="q" placeholder="Поиск товара" aria-label="Поиск товара">
-											<button type="submit" form="catalog-filter" class="btn btn-search" aria-label="Найти товар"></button>
+														name="q" placeholder="Поиск товара">
+											<button type="submit" form="catalog-filter" class="btn btn-search"></button>
 										</div>
 									</div>
 
 									<div class="col-12 col-lg-auto">
 										<div class="catalog-toolbar__views d-flex"
-												role="group" aria-label="Вид каталога">
-											<button type="button" class="catalog-toolbar__view" data-set-view="grid" aria-pressed="true" aria-controls="catalog-products" aria-label="Сетка">
+												role="group">
+											<button type="button" class="catalog-toolbar__view" data-set-view="grid" aria-pressed="true" aria-controls="catalog-products">
 												<svg width="22" height="22" viewBox="0 0 22 22"
-														fill="currentColor" aria-hidden="true">
+														fill="currentColor">
 													<rect x="0"  y="0"  width="6" height="6" rx="1"/>
 													<rect x="8"  y="0"  width="6" height="6" rx="1"/>
 													<rect x="16" y="0"  width="6" height="6" rx="1"/>
@@ -1703,9 +1710,9 @@
 													<rect x="16" y="16" width="6" height="6" rx="1"/>
 												</svg>
 											</button>
-											<button type="button" class="catalog-toolbar__view" data-set-view="list" aria-pressed="false" aria-controls="catalog-products" aria-label="Список">
+											<button type="button" class="catalog-toolbar__view" data-set-view="list" aria-pressed="false" aria-controls="catalog-products">
 												<svg width="22" height="22" viewBox="0 0 22 22"
-														fill="currentColor" aria-hidden="true">
+														fill="currentColor">
 													<rect y="0"  width="22" height="6" rx="1"/>
 													<rect y="8"  width="22" height="6" rx="1"/>
 													<rect y="16" width="22" height="6" rx="1"/>
@@ -1772,17 +1779,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -1859,17 +1866,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -1946,17 +1953,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2033,17 +2040,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2120,17 +2127,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2207,17 +2214,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2294,17 +2301,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2381,17 +2388,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2468,17 +2475,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2555,17 +2562,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2642,17 +2649,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2729,17 +2736,17 @@
 	<span class="product-item__quantity-field">
 		<span class="quantity quantity--compact" data-quantity>
 			<button type="button" class="quantity__button"
-					data-quantity-step="-1" aria-label="Уменьшить количество">−</button>
+					data-quantity-step="-1">−</button>
 
 			<input type="number" class="quantity__input"
 					name="quantity" min="1" step="1" value="100"
-					inputmode="numeric" aria-label="Количество, м">
+					inputmode="numeric">
 
 			<button type="button" class="quantity__button"
-					data-quantity-step="1" aria-label="Увеличить количество">+</button>
+					data-quantity-step="1">+</button>
 		</span>
 
-		<span aria-hidden="true">м</span>
+		<span>м</span>
 	</span>
 </div>
 										</div>
@@ -2766,15 +2773,15 @@
 								
 							</div>
 							<!-- pagination -->
-							<nav class="catalog-pagination mt-30 mb-40" aria-label="Страницы каталога">
-								<span class="catalog-pagination__arrow is-disabled" aria-hidden="true">
+							<nav class="catalog-pagination mt-30 mb-40">
+								<span class="catalog-pagination__arrow is-disabled">
 									<svg width="21" height="11" viewBox="0 0 21 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M4.91034 0.335857C5.38196 -0.111746 6.1376 -0.112159 6.60956 0.335857C7.09595 0.798201 7.0953 1.5593 6.60956 2.0214L4.19061 4.32121H19.7863C20.4326 4.32143 21.0001 4.82539 21.0002 5.49992C21.0002 6.17449 20.4326 6.67841 19.7863 6.67863H4.19061L6.60956 8.97844C7.0953 9.44054 7.09595 10.2016 6.60956 10.664C6.13761 11.1121 5.38296 11.1116 4.91132 10.664L0.364442 6.34269C-0.121452 5.88048 -0.12151 5.11933 0.364442 4.65715L4.91034 0.335857Z" fill="#1F9B51"/>
 									</svg>
 								</span>
 
 								<ul class="pagination catalog-pagination__pages">
-										<li class="page-item active" aria-current="page">
+										<li class="page-item active">
 												<span class="page-link">1</span>
 										</li>
 
@@ -2783,14 +2790,14 @@
 										<li class="page-item"><a class="page-link" href="?PAGEN_1=4">4</a></li>
 										<li class="page-item"><a class="page-link" href="?PAGEN_1=5">5</a></li>
 
-										<li class="page-item" aria-hidden="true">
+										<li class="page-item">
 												<span class="catalog-pagination__ellipsis">…</span>
 										</li>
 
 										<li class="page-item"><a class="page-link" href="?PAGEN_1=25">25</a></li>
 								</ul>
-								<a class="catalog-pagination__arrow" href="?PAGEN_1=2" aria-label="Следующая страница">
-									<span aria-hidden="true">
+								<a class="catalog-pagination__arrow" href="?PAGEN_1=2">
+									<span>
 										<svg width="21" height="11" viewBox="0 0 21 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 										<path d="M16.0897 0.335857C15.618 -0.111746 14.8624 -0.112159 14.3904 0.335857C13.9041 0.798201 13.9047 1.5593 14.3904 2.0214L16.8094 4.32121H1.21368C0.567442 4.32143 -0.000135422 4.82539 -0.000185013 5.49992C-0.000185013 6.17449 0.567413 6.67841 1.21368 6.67863H16.8094L14.3904 8.97844C13.9047 9.44054 13.9041 10.2016 14.3904 10.664C14.8624 11.1121 15.617 11.1116 16.0887 10.664L20.6356 6.34269C21.1215 5.88048 21.1215 5.11933 20.6356 4.65715L16.0897 0.335857Z" fill="#1F9B51"/>
 										</svg>
@@ -2815,7 +2822,7 @@
 					<a class="footer__logo" href="/"><img src="i/flogo.svg" alt=""></a>
 
 					<a class="footer__up" href="#page-top">
-						<span class="footer__arrow" aria-hidden="true">
+						<span class="footer__arrow">
 							<svg width="15" height="20" viewBox="0 0 15 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path d="M6.36403 18.9999L6.36403 3.41399L1.70681 8.07121C1.31626 8.46144 0.68317 8.46164 0.292745 8.07121C-0.0976809 7.68079 -0.097483 7.0477 0.292745 6.65715L6.657 0.292894C7.04753 -0.0976308 7.68054 -0.0976308 8.07106 0.292894L14.4353 6.65715C14.8255 7.0477 14.8257 7.68079 14.4353 8.07121C14.0449 8.46164 13.4118 8.46144 13.0213 8.07121L8.36403 3.41399L8.36403 18.9999C8.36403 19.5522 7.91632 19.9999 7.36403 19.9999C6.81175 19.9999 6.36403 19.5522 6.36403 18.9999Z" fill="white"/>
 							</svg>
@@ -2831,7 +2838,7 @@
 							<div class="row g-4">
 								<div class="col-12 col-sm-6 col-lg-4">
 									<h2 class="footer__heading white -fs-18 -fs-700">Компания</h2>
-									<ul class="footer__links" role="list">
+									<ul class="footer__links">
 										<li><a href="/about/">О компании</a></li>
 										<li><a href="/requisites/">Реквизиты</a></li>
 										<li><a href="/certificates/">Сертификаты</a></li>
@@ -2844,14 +2851,14 @@
 								<div class="col-12 col-sm-6 col-lg-2">
 									<div class="footer__groups">
 										<h2 class="footer__heading white -fs-18 -fs-700">Акции</h2>
-										<ul class="footer__links" role="list">
+										<ul class="footer__links">
 											<li><a href="/actions/">Наши акции</a></li>
 										</ul>
 									</div>
 
 									<div class="footer__groups">
 										<h2 class="footer__heading white -fs-18 -fs-700">Компаниям</h2>
-										<ul class="footer__links" role="list">
+										<ul class="footer__links">
 											<li><a href="/suppliers/">Поставщикам</a></li>
 											<li><a href="/organizations/">Организациям</a></li>
 										</ul>
@@ -2860,7 +2867,7 @@
 
 								<div class="col-12 col-sm-6 col-lg-3">
 									<h2 class="footer__heading white -fs-18 -fs-700">Получение и оплата</h2>
-									<ul class="footer__links" role="list">
+									<ul class="footer__links">
 										<li><a href="/delivery/courier/">Доставка курьером</a></li>
 										<li><a href="/delivery/transport/">Доставка транспортной компанией</a></li>
 										<li><a href="/delivery/pickup/">Самовывоз</a></li>
@@ -2871,7 +2878,7 @@
 
 								<div class="col-12 col-sm-6 col-lg-3">
 									<h2 class="footer__heading white -fs-18 -fs-700">Сервис и поддержка</h2>
-									<ul class="footer__links" role="list">
+									<ul class="footer__links">
 										<li><a href="/service/">Сервисный центр</a></li>
 										<li><a href="/feedback/">Обратная связь</a></li>
 										<li><a href="/help/">Помощь по работе с сайтом</a></li>
@@ -2892,11 +2899,11 @@
 					</div>
 
 					<div class="col-12 col-md-6 col-lg-5 col-xl-3 col-app">
-						<div class="footer__app" aria-labelledby="footer-app-title">
+						<div class="footer__app">
 							<h2 class="footer__heading white -fs-18 -fw-600" id="footer-app-title">Мобильное приложение</h2>
 
 							<div class="footer__qr-row">
-								<div class="footer__qr footer__qr--placeholder" aria-hidden="true"><img src="i/qr.svg" alt=""></div>
+								<div class="footer__qr footer__qr--placeholder"><img src="i/qr.svg" alt=""></div>
 								<p>Сканируйте и скачивайте наше мобильное приложение</p>
 							</div>
 
@@ -2933,12 +2940,12 @@
 	</div>-->
 
 		<div class="modal fade catalog-modal catalog-modal--filter" id="catalogFilterModal" tabindex="-1"
-			aria-labelledby="catalogFilterModalTitle" aria-hidden="true">
+			aria-labelledby="catalogFilterModalTitle">
 		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 			<div class="modal-content">
 				<div class="modal-header">
 					<h2 class="modal-title subtitle -fs-22 -fw-700" id="catalogFilterModalTitle">Фильтр</h2>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 				</div>
 				<div class="modal-body" data-catalog-modal-body></div>
 				<div class="modal-footer">
@@ -2949,12 +2956,12 @@
 	</div>
 
 	<div class="modal fade catalog-modal catalog-modal--sort" id="catalogSortModal" tabindex="-1"
-			aria-labelledby="catalogSortModalTitle" aria-hidden="true">
+			aria-labelledby="catalogSortModalTitle">
 		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 			<div class="modal-content">
 				<div class="modal-header">
 					<h2 class="modal-title subtitle -fs-22 -fw-700" id="catalogSortModalTitle">Сортировка</h2>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 				</div>
 				<div class="modal-body" data-catalog-modal-body></div>
 				<div class="modal-footer">
@@ -2964,69 +2971,155 @@
 		</div>
 	</div>
 
-	<div class="modal fade callback-modal" id="callback" tabindex="-1" aria-labelledby="callbackTitle"
-			aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered">
-			<div class="modal-content">
-				<div class="modal-header pb-30">
-					<h2 class="modal-title subtitle -fs-22 -fw-700" id="callbackTitle">Заказать звонок</h2>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button> </div>
-				<div class="modal-body">
-					<form action="/" method="post" class="popup__form form">
-						<div class="d-grid gap-2 pb-20">
-							<div class="form-field">
-								<input type="text" name="name" id="callbackName" class="form-control" autocomplete="name" placeholder=" " required>
-								<label for="callbackName" class="form-field__label">
-									Имя<span aria-hidden="true">*</span>
-								</label>
-							</div>
+<div class="modal fade auth-modal" id="authLogin" tabindex="-1" aria-labelledby="authLoginTitle" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<div class="modal-title auth-modal__title -fs-22 -fw-700" id="authLoginTitle">Войти</div>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+			</div>
+			<div class="modal-body">
+				<form action="/" method="post" class="popup__form form auth-modal__form" data-auth-login>
+					<div class="auth-modal__fields">
+						<div class="form-field">
+							<input type="text" name="USER_LOGIN" id="authLoginName" class="form-control" autocomplete="username" placeholder=" " required>
+							<label class="form-field__label" for="authLoginName">Логин<span aria-hidden="true">*</span></label>
+						</div>
+						<div class="form-field">
+							<input type="password" name="USER_PASSWORD" id="authLoginPassword" class="form-control" autocomplete="current-password" placeholder=" " required>
+							<label class="form-field__label" for="authLoginPassword">Пароль<span aria-hidden="true">*</span></label>
+						</div>
+					</div>
+					<button type="button" class="auth-modal__link auth-modal__forgot" data-bs-toggle="modal" data-bs-target="#authRecovery">Не помните пароль?</button>
 
-							<div class="form-field">
-								<input type="tel" name="phone" id="callbackPhone" class="form-control phone" autocomplete="tel" placeholder=" " required>
-								<label for="callbackPhone" class="form-field__label">
-									Телефон<span aria-hidden="true">*</span>
-								</label>
-							</div>
+					<p class="auth-modal__notice auth-modal__notice--error" id="authLoginError" role="alert" hidden>
+						<span class="auth-modal__notice-icon"></span>
+						<span>Проверьте логин и пароль.</span>
+					</p>
+
+					<div class="auth-modal__actions">
+						<button type="submit" class="btn btn-third auth-modal__submit" data-auth-submit disabled>Войти</button>
+						<p class="auth-modal__signup">Нет аккаунта? <a class="auth-modal__link" href="#">Зарегистрироваться</a></p>
+					</div>
+
+					<div class="form__agree form-check auth-modal__agree">
+						<input type="checkbox" name="personal_data" value="1" id="authLoginAgree" class="form-check-input auth-modal__check custom-checkbox" data-auth-consent required>
+						<label for="authLoginAgree" class="form-check-label gray -fs-14">
+							Я даю согласие на <a href="#">обработку персональных данных</a> и рекламную рассылку
+						</label>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade auth-modal" id="authRecovery" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2 class="modal-title auth-modal__title -fs-22 -fw-700" id="authRecoveryTitle">Восстановление пароля</h2>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+			</div>
+			<div class="modal-body">
+				
+				<form action="/" method="post" class="popup__form form auth-modal__form">
+					<div class="auth-modal__fields">
+						<div class="form-field">
+							<input type="text" name="USER_LOGIN" id="authRecoveryName" class="form-control" autocomplete="username" placeholder=" " required aria-invalid="true" aria-describedby="authRecoveryError">
+							<label class="form-field__label" for="authRecoveryName">Логин<span aria-hidden="true">*</span></label>
 						</div>
-						<div class="form__btn pb-15">
-							<button type="submit" class="btn btn-third rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#success" data-bs-dismiss="modal">
-								Отправить
-							</button>
+						<div class="form-field">
+							<input type="tel" name="USER_PHONE_NUMBER" id="authRecoveryPhone" class="form-control phone" autocomplete="tel" placeholder=" " required >
+							<label class="form-field__label" for="authRecoveryPhone">Телефон<span aria-hidden="true">*</span></label>
 						</div>
-						<div class="form__agree form-check">
-							<input type="checkbox" name="personal_data" value="1" id="callbackAgree" class="form-check-input custom-checkbox" required>
-							<label for="callbackAgree" class="form-check-label">
-								Я даю согласие на
-								<a href="/personal-data/">обработку персональных данных</a>
-								и рекламную рассылку
+					</div>
+
+					<!-- При ошибке покажем authRecoveryError и добавим затронутым полям aria-invalid="true" и aria-describedby="authRecoveryError". -->
+					<p class="auth-modal__notice auth-modal__notice--error -fw-500" id="authRecoveryError">
+						<span class="auth-modal__notice-icon"></span>
+						<span>Комбинация логина и телефона не найдена. Проверьте данные или обратитесь в поддержку: 8 800 600-06-59.</span>
+					</p>
+
+					<button type="submit" class="btn btn-third auth-modal__submit auth-modal__submit--full">Получить временный пароль по СМС</button>
+
+					<!-- Покажем authRecoverySuccess после подтверждения отправки от сервера. -->
+					<p class="auth-modal__notice auth-modal__notice--success -fw-500" id="authRecoverySuccess">
+						<span class="auth-modal__notice-icon"></span>
+						<span>Состояние успеха: «Временный пароль отправлен на +7 900 ***-**-00. Смените его после входа».</span>
+					</p>
+				</form>
+
+				<button type="button" class="auth-modal__link auth-modal__back" data-bs-toggle="modal" data-bs-target="#authLogin">
+					<span class="back"></span> Вернуться ко входу
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade callback-modal" id="callback" tabindex="-1"
+		aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header pb-30">
+				<h2 class="modal-title subtitle -fs-22 -fw-700" id="callbackTitle">Заказать звонок</h2>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button> </div>
+			<div class="modal-body">
+				<form action="/" method="post" class="popup__form form">
+					<div class="d-grid gap-2 pb-20">
+						<div class="form-field">
+							<input type="text" name="name" id="callbackName" class="form-control" autocomplete="name" placeholder=" " required>
+							<label for="callbackName" class="form-field__label">
+								Имя<span>*</span>
 							</label>
 						</div>
-					</form>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="modal fade" id="success" tabindex="-1" aria-labelledby="success" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered">
-			<div class="modal-content">
-				<div class="modal-header">
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body center">
-					<img src="i/icon-modal-ok.svg" alt="" class="success-icon">
-					<div class="modal-title -fs-22 -fw-700 green uppercase">Спасибо. <br> Ваш заказ принят.</div>
-					<div class="modal-text -fw-500">В ближайшее время с вами свяжется менеджер для уточнения всех деталей.</div>
-					<div class="form__btn">
-						<button type="button" class="btn btn-back w-100" data-bs-dismiss="modal">Вернуться к покупкам</button>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
 
+						<div class="form-field">
+							<input type="tel" name="phone" id="callbackPhone" class="form-control phone" autocomplete="tel" placeholder=" " required>
+							<label for="callbackPhone" class="form-field__label">
+								Телефон<span>*</span>
+							</label>
+						</div>
+					</div>
+					<div class="form__btn pb-15">
+						<button type="submit" class="btn btn-third rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#success" data-bs-dismiss="modal">
+							Отправить
+						</button>
+					</div>
+					<div class="form__agree form-check">
+						<input type="checkbox" name="personal_data" value="1" id="callbackAgree" class="form-check-input custom-checkbox" required>
+						<label for="callbackAgree" class="form-check-label">
+							Я даю согласие на
+							<a href="/personal-data/">обработку персональных данных</a>
+							и рекламную рассылку
+						</label>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="success" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body center">
+				<img src="i/icon-modal-ok.svg" alt="" class="success-icon">
+				<div class="modal-title -fs-22 -fw-700 green uppercase">Спасибо. <br> Ваш заказ принят.</div>
+				<div class="modal-text -fw-500">В ближайшее время с вами свяжется менеджер для уточнения всех деталей.</div>
+				<div class="form__btn">
+					<button type="button" class="btn btn-back w-100" data-bs-dismiss="modal">Вернуться к покупкам</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 
 	<script src="libs/bootstrap/bootstrap.min.js"></script>
 	<script src="libs/swiper/swiper-bundle.min.js"></script>
+	<script src="libs/fancybox/fancybox.umd.js"></script>
 	<script src="js/common.js"></script>
 	
 

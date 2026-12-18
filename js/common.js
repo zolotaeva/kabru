@@ -4,6 +4,11 @@
 //		}, 300); 
 //});
 document.addEventListener("DOMContentLoaded", (event) => {
+
+	Fancybox.bind("[data-fancybox]", {
+  // Your custom options
+	});
+	
 	// --- Drag-and-drop --- start
 	document.querySelectorAll('[data-ifeedback-drop]').forEach((dropZone) => {
 		const fileInput = dropZone.querySelector('input[type="file"]');
@@ -376,7 +381,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
 		const categories = catalog.querySelector('#catalog-brands-categories');
 		const categoriesButton = catalog.querySelector('.catalog__category-toggle');
-		const currentCategory = categories.querySelector('[aria-current="page"], .nav-link.active');
+		const currentCategory = categories.querySelector('.nav-link.active');
 
 		if (currentCategory) {
 			const label = currentCategory.textContent.trim();
@@ -503,6 +508,20 @@ document.addEventListener("DOMContentLoaded", (event) => {
 		});
 	});
 
+	document.querySelectorAll('[data-auth-login]').forEach((form) => {
+		const consent = form.querySelector('[data-auth-consent]');
+		const submit = form.querySelector('[data-auth-submit]');
+
+		const syncConsent = () => {
+			submit.disabled = !consent.checked;
+		};
+
+		syncConsent();
+		consent.addEventListener('change', syncConsent);
+		form.addEventListener('reset', () => requestAnimationFrame(syncConsent));
+		form.closest('.auth-modal').addEventListener('shown.bs.modal', syncConsent);
+	});
+
 
 });
 
@@ -610,7 +629,7 @@ const similarSwiper = new Swiper(".similar-slider", {
 });
 
 
-const brendsSwiper = new Swiper(".ibrends__slider", {
+const ibrendsSwiper = new Swiper(".ibrends__slider", {
 	slidesPerView: 7,
 	spaceBetween: 10,
 	navigation: {
@@ -635,6 +654,64 @@ const brendsSwiper = new Swiper(".ibrends__slider", {
 		},
 		1200: {
 			slidesPerView: 7,
+		}
+					
+	},
+});
+const brendsSwiper = new Swiper(".brends__slider", {
+	slidesPerView: 3,
+	spaceBetween: 30,
+	
+	navigation: {
+		nextEl: ".brends__wrap .swiper-button-next",
+		prevEl: ".brends__wrap .swiper-button-prev",
+	},
+	pagination: {
+			el: ".brends__wrap .swiper-pagination",
+	},
+
+	breakpoints: {
+		320: {
+			slidesPerView: 1,
+		},
+		575: {
+			slidesPerView: 3,
+		},
+		767: {
+			slidesPerView: 2,
+			spaceBetween: 20,
+		},
+		1200: {
+			slidesPerView: 3,
+		}
+					
+	},
+});
+const sertificatsSwiper = new Swiper(".sertificats__slider", {
+	slidesPerView: 6,
+	spaceBetween: 30,
+	
+	navigation: {
+		nextEl: ".sertificats__wrap .swiper-button-next",
+		prevEl: ".sertificats__wrap .swiper-button-prev",
+	},
+	pagination: {
+			el: ".sertificats__wrap .swiper-pagination",
+	},
+
+	breakpoints: {
+		320: {
+			slidesPerView: 2,
+		},
+		575: {
+			slidesPerView: 3,
+		},
+		767: {
+			slidesPerView: 5,
+			spaceBetween: 20,
+		},
+		1200: {
+			slidesPerView: 6,
 		}
 					
 	},
@@ -926,4 +1003,167 @@ document.addEventListener('click', (event) => {
 	}
 });
 
+document.addEventListener("DOMContentLoaded", (event) => {
 
+	document.querySelectorAll('[data-promotions]').forEach((section) => {
+		const filters = section.querySelector('[data-promo-filters]');
+		const buttons = Array.from(filters.querySelectorAll('[data-promo-filter]'));
+		const items = Array.from(section.querySelectorAll('[data-promo-categories]'));
+		const empty = section.querySelector('[data-promo-empty]');
+		const status = section.querySelector('[data-promo-status]');
+
+		filters.addEventListener('click', (event) => {
+			const button = event.target.closest('[data-promo-filter]');
+			if (!button || !buttons.includes(button) || button.getAttribute('aria-pressed') === 'true') return;
+
+			const category = button.dataset.promoFilter;
+			let visibleCount = 0;
+
+			for (const item of items) {
+				const categories = item.dataset.promoCategories.split(/\s+/);
+				item.hidden = category !== 'all' && !categories.includes(category);
+				if (!item.hidden) visibleCount++;
+			}
+
+			for (const filter of buttons) {
+				filter.setAttribute('aria-pressed', String(filter === button));
+			}
+
+			empty.hidden = visibleCount > 0;
+			status.textContent = visibleCount ? 'Показано акций: ' + visibleCount : 'В этой категории пока нет акций.';
+		});
+
+		filters.hidden = false;
+	});
+
+	function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+	}
+
+
+// map
+	if (document.querySelector("#map")) {
+		ymaps.ready(init);
+
+		let myMap;
+		let placemark; // текущая выбранная метка
+		const pointsList = document.querySelectorAll('.points-item');
+		const select = document.querySelector('#mapSelect');
+			
+		function init() {
+			myMap = new ymaps.Map("map", {
+				center: [53.2202280712095, 50.19448949999988],
+				zoom: 7,
+				controls: ['zoomControl']
+			});
+			myMap.events.add('boundschange', applyGray);
+			applyGray();
+			
+			function applyGray() {
+				const ground = myMap.panes.get('ground').getElement();
+				if (ground) {
+					ground.style.filter = 'grayscale(100%)'; 
+					ground.style.webkitFilter = 'grayscale(100%)';
+				}
+			}
+
+			const selectedCityFromCookie = getCookie('selectedCity');
+
+			if (selectedCityFromCookie) {
+					select.value = selectedCityFromCookie;
+					select.dispatchEvent(new Event('change'));
+					// Если нужно, удаляем куки, чтобы выбор не сохранялся постоянно
+					//document.cookie = "selectedCity=; path=/; max-age=0";
+			}
+
+			// Обработчик клика по "Выбрать"
+			document.querySelectorAll('.points-item label').forEach(label => {
+					label.addEventListener('click', () => {
+						const infoEl = label.querySelector('.points-item__address');
+						const coords = infoEl.dataset.coords.split(',').map(Number);
+						const address = infoEl.textContent.trim();
+
+						// Удаляем старую выбранную метку
+						if (placemark) myMap.geoObjects.remove(placemark);
+
+						placemark = new ymaps.Placemark(coords, {
+							balloonContent: address,
+							iconCaption: address
+						}, {
+							iconLayout: 'default#image',
+							iconImageHref: '../i/pin.svg',
+							iconImageSize: [33, 44],
+							iconImageOffset: [0, 0],
+							iconCaptionMaxWidth: '200'
+						});
+
+						myMap.geoObjects.add(placemark);
+						myMap.setZoom(17);
+						myMap.panTo(coords, { duration: 500 });
+					});
+			});
+
+			// Фильтрация по селекту города
+			select.addEventListener('change', () => {
+				const selectedCity = select.value;
+
+				// Снимаем все чекнутые радиокнопки
+				document.querySelectorAll('.points-item input[type="radio"]:checked').forEach(radio => radio.checked = false);
+				
+				// Показываем только нужные точки
+				pointsList.forEach(item => {
+					const city = item.querySelector('.points-item__address').dataset.sity;
+					item.style.display = (selectedCity === 'all' || city === selectedCity) ? 'block' : 'none';
+				});
+				
+				// Удаляем старые метки
+				myMap.geoObjects.removeAll();
+				placemark = null;
+
+				// Берём все точки (если "все") или по городу
+				const selector = selectedCity === 'all'
+					? '.points-item__address[data-coords]'
+					: `.points-item__address[data-sity="${selectedCity}"]`;
+
+				const points = document.querySelectorAll(selector);
+				const geoObjects = [];
+
+
+				points.forEach(infoEl => {
+					const coords = infoEl.dataset.coords.split(',').map(Number);
+					const address = infoEl.textContent.trim();
+
+					const pointPlacemark = new ymaps.Placemark(coords, {
+						balloonContent: address,
+						iconCaption: address
+					}, {
+						iconLayout: 'default#image',
+						iconImageHref: '../i/pin.svg',
+						iconImageSize: [33, 44],
+						iconImageOffset: [0, 0],
+						iconCaptionMaxWidth: '200'
+					});
+
+					geoObjects.push(pointPlacemark);
+					myMap.geoObjects.add(pointPlacemark);
+				});
+				
+
+				// Устанавливаем видимую область
+				if (geoObjects.length) {
+					const bounds = ymaps.geoQuery(geoObjects).getBounds();
+					if (bounds) {
+						myMap.setBounds(bounds, { checkZoomRange: true, zoomMargin: 40 });
+					}
+				}
+			});
+
+			// Тригерим фильтр по умолчанию
+			select.dispatchEvent(new Event('change'));
+
+		
+		}
+	}
+});
